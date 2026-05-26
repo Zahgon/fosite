@@ -36,22 +36,27 @@ type ResponseModeHandler interface {
 type ResponseModeTypes []ResponseModeType
 
 func (rs ResponseModeTypes) Has(item ResponseModeType) bool {
-	for _, r := range rs {
-		if r == item {
-			return true
-		}
-	}
+	_ = "STUB: not implemented"
 	return false
 }
 
 func NewDefaultResponseModeHandler() *DefaultResponseModeHandler {
-	return new(DefaultResponseModeHandler)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 type DefaultResponseModeHandler struct{}
 
-func (d *DefaultResponseModeHandler) ResponseModes() ResponseModeTypes { return nil }
-func (d *DefaultResponseModeHandler) WriteAuthorizeResponse(ctx context.Context, rw http.ResponseWriter, ar AuthorizeRequester, resp AuthorizeResponder) {
+func (d *DefaultResponseModeHandler) ResponseModes() ResponseModeTypes {
+	_ = "STUB: not implemented"
+	return *new(ResponseModeTypes)
 }
+func (d *DefaultResponseModeHandler) WriteAuthorizeResponse(ctx context.Context, rw http.ResponseWriter, ar AuthorizeRequester, resp AuthorizeResponder) {
+	_ = "STUB: not implemented"
+	return
+}
+
 func (d *DefaultResponseModeHandler) WriteAuthorizeError(ctx context.Context, rw http.ResponseWriter, ar AuthorizeRequester, err error) {
+	_ = "STUB: not implemented"
+	return
 }

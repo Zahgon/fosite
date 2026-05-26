@@ -13,7 +13,6 @@ import (
 	"github.com/hashicorp/go-retryablehttp"
 
 	"github.com/ory/fosite/token/jwt"
-	"github.com/ory/x/randx"
 
 	"github.com/ory/fosite/i18n"
 )
@@ -239,256 +238,229 @@ type Config struct {
 }
 
 func (c *Config) GetGlobalSecret(ctx context.Context) ([]byte, error) {
-	return c.GlobalSecret, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *Config) GetUseLegacyErrorFormat(ctx context.Context) bool {
-	return c.UseLegacyErrorFormat
+	_ = "STUB: not implemented"
+	return false
 }
 
 func (c *Config) GetRotatedGlobalSecrets(ctx context.Context) ([][]byte, error) {
-	return c.RotatedGlobalSecrets, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *Config) GetHMACHasher(ctx context.Context) func() hash.Hash {
-	return c.HMACHasher
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *Config) GetAuthorizeEndpointHandlers(ctx context.Context) AuthorizeEndpointHandlers {
-	return c.AuthorizeEndpointHandlers
+	_ = "STUB: not implemented"
+	return *new(AuthorizeEndpointHandlers)
 }
 
 func (c *Config) GetTokenEndpointHandlers(ctx context.Context) TokenEndpointHandlers {
-	return c.TokenEndpointHandlers
+	_ = "STUB: not implemented"
+	return *new(TokenEndpointHandlers)
 }
 
 func (c *Config) GetTokenIntrospectionHandlers(ctx context.Context) TokenIntrospectionHandlers {
-	return c.TokenIntrospectionHandlers
+	_ = "STUB: not implemented"
+	return *new(TokenIntrospectionHandlers)
 }
 
 // GetDeviceEndpointHandlers return the Device Endpoint Handlers
 func (c *Config) GetDeviceEndpointHandlers(ctx context.Context) DeviceEndpointHandlers {
-	return c.DeviceEndpointHandlers
+	_ = "STUB: not implemented"
+	return *new(DeviceEndpointHandlers)
 }
 
 func (c *Config) GetRevocationHandlers(ctx context.Context) RevocationHandlers {
-	return c.RevocationHandlers
+	_ = "STUB: not implemented"
+	return *new(RevocationHandlers)
 }
 
 func (c *Config) GetHTTPClient(ctx context.Context) *retryablehttp.Client {
-	if c.HTTPClient == nil {
-		return retryablehttp.NewClient()
-	}
-	return c.HTTPClient
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *Config) GetSecretsHasher(ctx context.Context) Hasher {
-	if c.ClientSecretsHasher == nil {
-		c.ClientSecretsHasher = &BCrypt{Config: c}
-	}
-	return c.ClientSecretsHasher
+	_ = "STUB: not implemented"
+	return *new(Hasher)
 }
 
-func (c *Config) GetTokenURLs(ctx context.Context) []string {
-	return []string{c.TokenURL}
-}
+func (c *Config) GetTokenURLs(ctx context.Context) []string { _ = "STUB: not implemented"; return nil }
 
 func (c *Config) GetFormPostHTMLTemplate(ctx context.Context) *template.Template {
-	return c.FormPostHTMLTemplate
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *Config) GetMessageCatalog(ctx context.Context) i18n.MessageCatalog {
-	return c.MessageCatalog
+	_ = "STUB: not implemented"
+	return *new(i18n.MessageCatalog)
 }
 
 func (c *Config) GetResponseModeHandlerExtension(ctx context.Context) ResponseModeHandler {
-	return c.ResponseModeHandlerExtension
+	_ = "STUB: not implemented"
+	return *new(ResponseModeHandler)
 }
 
 func (c *Config) GetSendDebugMessagesToClients(ctx context.Context) bool {
-	return c.SendDebugMessagesToClients
+	_ = "STUB: not implemented"
+	return false
 }
 
-func (c *Config) GetIDTokenIssuer(ctx context.Context) string {
-	return c.IDTokenIssuer
-}
+func (c *Config) GetIDTokenIssuer(ctx context.Context) string { _ = "STUB: not implemented"; return "" }
 
 // GetGrantTypeJWTBearerIssuedDateOptional returns the GrantTypeJWTBearerIssuedDateOptional field.
 func (c *Config) GetGrantTypeJWTBearerIssuedDateOptional(ctx context.Context) bool {
-	return c.GrantTypeJWTBearerIssuedDateOptional
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetGrantTypeJWTBearerIDOptional returns the GrantTypeJWTBearerIDOptional field.
 func (c *Config) GetGrantTypeJWTBearerIDOptional(ctx context.Context) bool {
-	return c.GrantTypeJWTBearerIDOptional
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetGrantTypeJWTBearerCanSkipClientAuth returns the GrantTypeJWTBearerCanSkipClientAuth field.
 func (c *Config) GetGrantTypeJWTBearerCanSkipClientAuth(ctx context.Context) bool {
-	return c.GrantTypeJWTBearerCanSkipClientAuth
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetEnforcePKCE If set to true, public clients must use PKCE.
-func (c *Config) GetEnforcePKCE(ctx context.Context) bool {
-	return c.EnforcePKCE
-}
+func (c *Config) GetEnforcePKCE(ctx context.Context) bool { _ = "STUB: not implemented"; return false }
 
 // GetEnablePKCEPlainChallengeMethod returns whether or not to allow the plain challenge method (S256 should be used whenever possible, plain is really discouraged).
 func (c *Config) GetEnablePKCEPlainChallengeMethod(ctx context.Context) bool {
-	return c.EnablePKCEPlainChallengeMethod
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetEnforcePKCEForPublicClients returns the value of EnforcePKCEForPublicClients.
 func (c *Config) GetEnforcePKCEForPublicClients(ctx context.Context) bool {
-	return c.EnforcePKCEForPublicClients
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetSanitationWhiteList returns a list of allowed form values that are required by the token endpoint. These values
 // are safe for storage in a database (cleartext).
 func (c *Config) GetSanitationWhiteList(ctx context.Context) []string {
-	return c.SanitationWhiteList
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *Config) GetOmitRedirectScopeParam(ctx context.Context) bool {
-	return c.OmitRedirectScopeParam
+	_ = "STUB: not implemented"
+	return false
 }
 
 func (c *Config) GetAccessTokenIssuer(ctx context.Context) string {
-	return c.AccessTokenIssuer
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (c *Config) GetJWTScopeField(ctx context.Context) jwt.JWTScopeFieldEnum {
-	return c.JWTScopeClaimKey
+	_ = "STUB: not implemented"
+	return *new(jwt.JWTScopeFieldEnum)
 }
 
 func (c *Config) GetAllowedPrompts(_ context.Context) []string {
-	return c.AllowedPromptValues
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetScopeStrategy returns the scope strategy to be used. Defaults to glob scope strategy.
 func (c *Config) GetScopeStrategy(_ context.Context) ScopeStrategy {
-	if c.ScopeStrategy == nil {
-		c.ScopeStrategy = WildcardScopeStrategy
-	}
-	return c.ScopeStrategy
+	_ = "STUB: not implemented"
+	return *new(ScopeStrategy)
 }
 
 // GetAudienceStrategy returns the scope strategy to be used. Defaults to glob scope strategy.
 func (c *Config) GetAudienceStrategy(_ context.Context) AudienceMatchingStrategy {
-	if c.AudienceMatchingStrategy == nil {
-		c.AudienceMatchingStrategy = DefaultAudienceMatchingStrategy
-	}
-	return c.AudienceMatchingStrategy
+	_ = "STUB: not implemented"
+	return *new(AudienceMatchingStrategy)
 }
 
 // GetAuthorizeCodeLifespan returns how long an authorize code should be valid. Defaults to one fifteen minutes.
 func (c *Config) GetAuthorizeCodeLifespan(_ context.Context) time.Duration {
-	if c.AuthorizeCodeLifespan == 0 {
-		return time.Minute * 15
-	}
-	return c.AuthorizeCodeLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetIDTokenLifespan returns how long an id token should be valid. Defaults to one hour.
 func (c *Config) GetIDTokenLifespan(_ context.Context) time.Duration {
-	if c.IDTokenLifespan == 0 {
-		return time.Hour
-	}
-	return c.IDTokenLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetAccessTokenLifespan returns how long an access token should be valid. Defaults to one hour.
 func (c *Config) GetAccessTokenLifespan(_ context.Context) time.Duration {
-	if c.AccessTokenLifespan == 0 {
-		return time.Hour
-	}
-	return c.AccessTokenLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetNonceLifespan returns how long a nonce should be valid. Defaults to one hour.
 func (c *Config) GetVerifiableCredentialsNonceLifespan(_ context.Context) time.Duration {
-	if c.VerifiableCredentialsNonceLifespan == 0 {
-		return time.Hour
-	}
-	return c.VerifiableCredentialsNonceLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetRefreshTokenLifespan sets how long a refresh token is going to be valid. Defaults to 30 days. Set to -1 for
 // refresh tokens that never expire.
 func (c *Config) GetRefreshTokenLifespan(_ context.Context) time.Duration {
-	if c.RefreshTokenLifespan == 0 {
-		return time.Hour * 24 * 30
-	}
-	return c.RefreshTokenLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetDeviceAndUserCodeLifespan returns how long the device and user codes should be valid.
 // Defaults to 10 minutes
 func (c *Config) GetDeviceAndUserCodeLifespan(_ context.Context) time.Duration {
-	if c.DeviceAndUserCodeLifespan == 0 {
-		return defaultDeviceAndUserCodeLifespan
-	}
-	return c.DeviceAndUserCodeLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetBCryptCost returns the bcrypt cost factor. Defaults to 12.
-func (c *Config) GetBCryptCost(_ context.Context) int {
-	if c.HashCost == 0 {
-		return DefaultBCryptWorkFactor
-	}
-	return c.HashCost
-}
+func (c *Config) GetBCryptCost(_ context.Context) int { _ = "STUB: not implemented"; return 0 }
 
 // GetJWKSFetcherStrategy returns the JWKSFetcherStrategy.
 func (c *Config) GetJWKSFetcherStrategy(_ context.Context) JWKSFetcherStrategy {
-	if c.JWKSFetcherStrategy == nil {
-		c.JWKSFetcherStrategy = NewDefaultJWKSFetcherStrategy()
-	}
-	return c.JWKSFetcherStrategy
+	_ = "STUB: not implemented"
+	return *new(JWKSFetcherStrategy)
 }
 
 // GetTokenEntropy returns the entropy of the "message" part of a HMAC Token. Defaults to 32.
-func (c *Config) GetTokenEntropy(_ context.Context) int {
-	if c.TokenEntropy == 0 {
-		return 32
-	}
-	return c.TokenEntropy
-}
+func (c *Config) GetTokenEntropy(_ context.Context) int { _ = "STUB: not implemented"; return 0 }
 
 // GetRedirectSecureChecker returns the checker to check if redirect URI is secure. Defaults to fosite.IsRedirectURISecure.
 func (c *Config) GetRedirectSecureChecker(_ context.Context) func(context.Context, *url.URL) bool {
-	if c.RedirectSecureChecker == nil {
-		return IsRedirectURISecure
-	}
-	return c.RedirectSecureChecker
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRefreshTokenScopes returns which scopes will provide refresh tokens.
 func (c *Config) GetRefreshTokenScopes(_ context.Context) []string {
-	if c.RefreshTokenScopes == nil {
-		return []string{"offline", "offline_access"}
-	}
-	return c.RefreshTokenScopes
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetMinParameterEntropy returns MinParameterEntropy if set. Defaults to fosite.MinParameterEntropy.
-func (c *Config) GetMinParameterEntropy(_ context.Context) int {
-	if c.MinParameterEntropy == 0 {
-		return MinParameterEntropy
-	} else {
-		return c.MinParameterEntropy
-	}
-}
+func (c *Config) GetMinParameterEntropy(_ context.Context) int { _ = "STUB: not implemented"; return 0 }
 
 // GetJWTMaxDuration specified the maximum amount of allowed `exp` time for a JWT. It compares
 // the time with the JWT's `exp` time if the JWT time is larger, will cause the JWT to be invalid.
 //
 // Defaults to a day.
 func (c *Config) GetJWTMaxDuration(_ context.Context) time.Duration {
-	if c.GrantTypeJWTBearerMaxDuration == 0 {
-		return time.Hour * 24
-	}
-	return c.GrantTypeJWTBearerMaxDuration
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetClientAuthenticationStrategy returns the configured client authentication strategy.
@@ -496,70 +468,60 @@ func (c *Config) GetJWTMaxDuration(_ context.Context) time.Duration {
 // Note that on a nil strategy `fosite.Fosite` fallbacks to its default client authentication strategy
 // `fosite.Fosite.DefaultClientAuthenticationStrategy`
 func (c *Config) GetClientAuthenticationStrategy(_ context.Context) ClientAuthenticationStrategy {
-	return c.ClientAuthenticationStrategy
+	_ = "STUB: not implemented"
+	return *new(ClientAuthenticationStrategy)
 }
 
 // GetDisableRefreshTokenValidation returns whether to disable the validation of the refresh token.
 func (c *Config) GetDisableRefreshTokenValidation(_ context.Context) bool {
-	return c.DisableRefreshTokenValidation
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetPushedAuthorizeEndpointHandlers returns the handlers.
 func (c *Config) GetPushedAuthorizeEndpointHandlers(ctx context.Context) PushedAuthorizeEndpointHandlers {
-	return c.PushedAuthorizeEndpointHandlers
+	_ = "STUB: not implemented"
+	return *new(PushedAuthorizeEndpointHandlers)
 }
 
 // GetPushedAuthorizeRequestURIPrefix is the request URI prefix. This is
 // usually 'urn:ietf:params:oauth:request_uri:'.
 func (c *Config) GetPushedAuthorizeRequestURIPrefix(ctx context.Context) string {
-	if c.PushedAuthorizeRequestURIPrefix == "" {
-		return defaultPARPrefix
-	}
-
-	return c.PushedAuthorizeRequestURIPrefix
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // GetPushedAuthorizeContextLifespan is the lifespan of the short-lived PAR context.
 func (c *Config) GetPushedAuthorizeContextLifespan(ctx context.Context) time.Duration {
-	if c.PushedAuthorizeContextLifespan <= 0 {
-		return defaultPARContextLifetime
-	}
-
-	return c.PushedAuthorizeContextLifespan
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // EnforcePushedAuthorize indicates if PAR is enforced. In this mode, a client
 // cannot pass authorize parameters at the 'authorize' endpoint. The 'authorize' endpoint
 // must contain the PAR request_uri.
 func (c *Config) EnforcePushedAuthorize(ctx context.Context) bool {
-	return c.IsPushedAuthorizeEnforced
+	_ = "STUB: not implemented"
+	return false
 }
 
 // GetDeviceVerificationURL returns the device verification URL
 func (c *Config) GetDeviceVerificationURL(ctx context.Context) string {
-	return c.DeviceVerificationURL
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // GetDeviceAuthTokenPollingInterval returns configured device token endpoint polling interval
 func (c *Config) GetDeviceAuthTokenPollingInterval(ctx context.Context) time.Duration {
-	if c.DeviceAuthTokenPollingInterval == 0 {
-		return defaultAuthTokenPollingInterval
-	}
-	return c.DeviceAuthTokenPollingInterval
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 // GetUserCodeLength returns configured user_code length
-func (c *Config) GetUserCodeLength(ctx context.Context) int {
-	if c.UserCodeLength == 0 {
-		return 8
-	}
-	return c.UserCodeLength
-}
+func (c *Config) GetUserCodeLength(ctx context.Context) int { _ = "STUB: not implemented"; return 0 }
 
 // GetDeviceAuthTokenPollingInterval returns configured user_code allowed symbols
 func (c *Config) GetUserCodeSymbols(ctx context.Context) []rune {
-	if c.UserCodeSymbols == nil {
-		return []rune(randx.AlphaUpper)
-	}
-	return c.UserCodeSymbols
+	_ = "STUB: not implemented"
+	return nil
 }

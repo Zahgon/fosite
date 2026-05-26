@@ -10,16 +10,9 @@ type AccessRequest struct {
 	Request
 }
 
-func NewAccessRequest(session Session) *AccessRequest {
-	r := &AccessRequest{
-		GrantTypes:       Arguments{},
-		HandledGrantType: Arguments{},
-		Request:          *NewRequest(),
-	}
-	r.Session = session
-	return r
-}
+func NewAccessRequest(session Session) *AccessRequest { _ = "STUB: not implemented"; return nil }
 
 func (a *AccessRequest) GetGrantTypes() Arguments {
-	return a.GrantTypes
+	_ = "STUB: not implemented"
+	return *new(Arguments)
 }

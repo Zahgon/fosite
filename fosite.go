@@ -5,7 +5,6 @@ package fosite
 
 import (
 	"context"
-	"reflect"
 )
 
 const MinParameterEntropy = 8
@@ -17,84 +16,42 @@ type AuthorizeEndpointHandlers []AuthorizeEndpointHandler
 
 // Append adds an AuthorizeEndpointHandler to this list. Ignores duplicates based on reflect.TypeOf.
 func (a *AuthorizeEndpointHandlers) Append(h AuthorizeEndpointHandler) {
-	for _, this := range *a {
-		if reflect.TypeOf(this) == reflect.TypeOf(h) {
-			return
-		}
-	}
-
-	*a = append(*a, h)
+	_ = "STUB: not implemented"
+	return
 }
 
 // TokenEndpointHandlers is a list of TokenEndpointHandler
 type TokenEndpointHandlers []TokenEndpointHandler
 
 // Append adds an TokenEndpointHandler to this list. Ignores duplicates based on reflect.TypeOf.
-func (t *TokenEndpointHandlers) Append(h TokenEndpointHandler) {
-	for _, this := range *t {
-		if reflect.TypeOf(this) == reflect.TypeOf(h) {
-			return
-		}
-	}
-
-	*t = append(*t, h)
-}
+func (t *TokenEndpointHandlers) Append(h TokenEndpointHandler) { _ = "STUB: not implemented"; return }
 
 // TokenIntrospectionHandlers is a list of TokenValidator
 type TokenIntrospectionHandlers []TokenIntrospector
 
 // Append adds an AccessTokenValidator to this list. Ignores duplicates based on reflect.TypeOf.
-func (t *TokenIntrospectionHandlers) Append(h TokenIntrospector) {
-	for _, this := range *t {
-		if reflect.TypeOf(this) == reflect.TypeOf(h) {
-			return
-		}
-	}
-
-	*t = append(*t, h)
-}
+func (t *TokenIntrospectionHandlers) Append(h TokenIntrospector) { _ = "STUB: not implemented"; return }
 
 // RevocationHandlers is a list of RevocationHandler
 type RevocationHandlers []RevocationHandler
 
 // Append adds an RevocationHandler to this list. Ignores duplicates based on reflect.TypeOf.
-func (t *RevocationHandlers) Append(h RevocationHandler) {
-	for _, this := range *t {
-		if reflect.TypeOf(this) == reflect.TypeOf(h) {
-			return
-		}
-	}
-
-	*t = append(*t, h)
-}
+func (t *RevocationHandlers) Append(h RevocationHandler) { _ = "STUB: not implemented"; return }
 
 // PushedAuthorizeEndpointHandlers is a list of PushedAuthorizeEndpointHandler
 type PushedAuthorizeEndpointHandlers []PushedAuthorizeEndpointHandler
 
 // Append adds an AuthorizeEndpointHandler to this list. Ignores duplicates based on reflect.TypeOf.
 func (a *PushedAuthorizeEndpointHandlers) Append(h PushedAuthorizeEndpointHandler) {
-	for _, this := range *a {
-		if reflect.TypeOf(this) == reflect.TypeOf(h) {
-			return
-		}
-	}
-
-	*a = append(*a, h)
+	_ = "STUB: not implemented"
+	return
 }
 
 // DeviceEndpointHandlers is a list of DeviceEndpointHandler
 type DeviceEndpointHandlers []DeviceEndpointHandler
 
 // Append adds an DeviceEndpointHandlers to this list. Ignores duplicates based on reflect.TypeOf.
-func (a *DeviceEndpointHandlers) Append(h DeviceEndpointHandler) {
-	for _, this := range *a {
-		if reflect.TypeOf(this) == reflect.TypeOf(h) {
-			return
-		}
-	}
-
-	*a = append(*a, h)
-}
+func (a *DeviceEndpointHandlers) Append(h DeviceEndpointHandler) { _ = "STUB: not implemented"; return }
 
 var _ OAuth2Provider = (*Fosite)(nil)
 
@@ -152,9 +109,7 @@ type Configurator interface {
 	DeviceProvider
 }
 
-func NewOAuth2Provider(s Storage, c Configurator) *Fosite {
-	return &Fosite{Store: s, Config: c}
-}
+func NewOAuth2Provider(s Storage, c Configurator) *Fosite { _ = "STUB: not implemented"; return nil }
 
 // Fosite implements OAuth2Provider.
 type Fosite struct {
@@ -165,16 +120,11 @@ type Fosite struct {
 
 // GetMinParameterEntropy returns MinParameterEntropy if set. Defaults to fosite.MinParameterEntropy.
 func (f *Fosite) GetMinParameterEntropy(ctx context.Context) int {
-	if mp := f.Config.GetMinParameterEntropy(ctx); mp > 0 {
-		return mp
-	}
-
-	return MinParameterEntropy
+	_ = "STUB: not implemented"
+	return 0
 }
 
 func (f *Fosite) ResponseModeHandler(ctx context.Context) ResponseModeHandler {
-	if ext := f.Config.GetResponseModeHandlerExtension(ctx); ext != nil {
-		return ext
-	}
-	return defaultResponseModeHandler
+	_ = "STUB: not implemented"
+	return *new(ResponseModeHandler)
 }

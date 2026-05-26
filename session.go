@@ -5,8 +5,6 @@ package fosite
 
 import (
 	"time"
-
-	"github.com/mohae/deepcopy"
 )
 
 // Session is an interface that is used to store session data between OAuth2 requests. It can be used to look up
@@ -41,46 +39,22 @@ type DefaultSession struct {
 }
 
 func (s *DefaultSession) SetExpiresAt(key TokenType, exp time.Time) {
-	if s.ExpiresAt == nil {
-		s.ExpiresAt = make(map[TokenType]time.Time)
-	}
-	s.ExpiresAt[key] = exp
+	_ = "STUB: not implemented"
+	return
 }
 
 func (s *DefaultSession) GetExpiresAt(key TokenType) time.Time {
-	if s.ExpiresAt == nil {
-		s.ExpiresAt = make(map[TokenType]time.Time)
-	}
-
-	return s.ExpiresAt[key]
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }
 
-func (s *DefaultSession) GetUsername() string {
-	if s == nil {
-		return ""
-	}
-	return s.Username
-}
+func (s *DefaultSession) GetUsername() string { _ = "STUB: not implemented"; return "" }
 
-func (s *DefaultSession) SetSubject(subject string) {
-	s.Subject = subject
-}
+func (s *DefaultSession) SetSubject(subject string) { _ = "STUB: not implemented"; return }
 
-func (s *DefaultSession) GetSubject() string {
-	if s == nil {
-		return ""
-	}
+func (s *DefaultSession) GetSubject() string { _ = "STUB: not implemented"; return "" }
 
-	return s.Subject
-}
-
-func (s *DefaultSession) Clone() Session {
-	if s == nil {
-		return nil
-	}
-
-	return deepcopy.Copy(s).(Session)
-}
+func (s *DefaultSession) Clone() Session { _ = "STUB: not implemented"; return *new(Session) }
 
 // ExtraClaimsSession provides an interface for session to store any extra claims.
 type ExtraClaimsSession interface {
@@ -92,13 +66,6 @@ type ExtraClaimsSession interface {
 // GetExtraClaims implements ExtraClaimsSession for DefaultSession.
 // The returned value can be modified in-place.
 func (s *DefaultSession) GetExtraClaims() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
-
-	if s.Extra == nil {
-		s.Extra = make(map[string]interface{})
-	}
-
-	return s.Extra
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -24,40 +24,38 @@ type _MockResponseWriterRecorder struct {
 }
 
 func NewMockResponseWriter(ctrl *gomock.Controller) *MockResponseWriter {
-	mock := &MockResponseWriter{ctrl: ctrl}
-	mock.recorder = &_MockResponseWriterRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (_m *MockResponseWriter) EXPECT() *_MockResponseWriterRecorder {
-	return _m.recorder
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (_m *MockResponseWriter) Header() http.Header {
-	ret := _m.ctrl.Call(_m, "Header")
-	ret0, _ := ret[0].(http.Header)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(http.Header)
 }
 
 func (_mr *_MockResponseWriterRecorder) Header() *gomock.Call {
-	return _mr.mock.ctrl.RecordCall(_mr.mock, "Header")
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (_m *MockResponseWriter) Write(_param0 []byte) (int, error) {
-	ret := _m.ctrl.Call(_m, "Write", _param0)
-	ret0, _ := ret[0].(int)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
 func (_mr *_MockResponseWriterRecorder) Write(arg0 interface{}) *gomock.Call {
-	return _mr.mock.ctrl.RecordCall(_mr.mock, "Write", arg0)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (_m *MockResponseWriter) WriteHeader(_param0 int) {
-	_m.ctrl.Call(_m, "WriteHeader", _param0)
-}
+func (_m *MockResponseWriter) WriteHeader(_param0 int) { _ = "STUB: not implemented"; return }
 
 func (_mr *_MockResponseWriterRecorder) WriteHeader(arg0 interface{}) *gomock.Call {
-	return _mr.mock.ctrl.RecordCall(_mr.mock, "WriteHeader", arg0)
+	_ = "STUB: not implemented"
+	return nil
 }

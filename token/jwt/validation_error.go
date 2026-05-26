@@ -31,21 +31,9 @@ type ValidationError struct {
 }
 
 // Validation error is an error type
-func (e ValidationError) Error() string {
-	if e.Inner != nil {
-		return e.Inner.Error()
-	} else if e.text != "" {
-		return e.text
-	} else {
-		return "token is invalid"
-	}
-}
+func (e ValidationError) Error() string { _ = "STUB: not implemented"; return "" }
 
 // No errors
-func (e *ValidationError) valid() bool {
-	return e.Errors == 0
-}
+func (e *ValidationError) valid() bool { _ = "STUB: not implemented"; return false }
 
-func (e *ValidationError) Has(verr uint32) bool {
-	return (e.Errors & verr) != 0
-}
+func (e *ValidationError) Has(verr uint32) bool { _ = "STUB: not implemented"; return false }

@@ -13,7 +13,6 @@
 package internal
 
 import (
-	reflect "reflect"
 	time "time"
 
 	fosite "github.com/ory/fosite"
@@ -34,128 +33,94 @@ type MockAccessResponderMockRecorder struct {
 
 // NewMockAccessResponder creates a new mock instance.
 func NewMockAccessResponder(ctrl *gomock.Controller) *MockAccessResponder {
-	mock := &MockAccessResponder{ctrl: ctrl}
-	mock.recorder = &MockAccessResponderMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAccessResponder) EXPECT() *MockAccessResponderMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// GetAccessToken mocks base method.
+	return nil
 }
 
-// GetAccessToken mocks base method.
-func (m *MockAccessResponder) GetAccessToken() string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetAccessToken")
-	ret0, _ := ret[0].(string)
-	return ret0
-}
+func (m *MockAccessResponder) GetAccessToken() string { _ = "STUB: not implemented"; return "" }
 
 // GetAccessToken indicates an expected call of GetAccessToken.
 func (mr *MockAccessResponderMockRecorder) GetAccessToken() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAccessToken", reflect.TypeOf((*MockAccessResponder)(nil).GetAccessToken))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetExtra mocks base method.
-func (m *MockAccessResponder) GetExtra(key string) any {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetExtra", key)
-	ret0, _ := ret[0].(any)
-	return ret0
-}
+func (m *MockAccessResponder) GetExtra(key string) any { _ = "STUB: not implemented"; return *new(any) }
 
 // GetExtra indicates an expected call of GetExtra.
 func (mr *MockAccessResponderMockRecorder) GetExtra(key any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetExtra", reflect.TypeOf((*MockAccessResponder)(nil).GetExtra), key)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetTokenType mocks base method.
-func (m *MockAccessResponder) GetTokenType() string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetTokenType")
-	ret0, _ := ret[0].(string)
-	return ret0
-}
+func (m *MockAccessResponder) GetTokenType() string { _ = "STUB: not implemented"; return "" }
 
 // GetTokenType indicates an expected call of GetTokenType.
 func (mr *MockAccessResponderMockRecorder) GetTokenType() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTokenType", reflect.TypeOf((*MockAccessResponder)(nil).GetTokenType))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetAccessToken mocks base method.
-func (m *MockAccessResponder) SetAccessToken(token string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetAccessToken", token)
-}
+func (m *MockAccessResponder) SetAccessToken(token string) { _ = "STUB: not implemented"; return }
 
 // SetAccessToken indicates an expected call of SetAccessToken.
 func (mr *MockAccessResponderMockRecorder) SetAccessToken(token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetAccessToken", reflect.TypeOf((*MockAccessResponder)(nil).SetAccessToken), token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetExpiresIn mocks base method.
-func (m *MockAccessResponder) SetExpiresIn(arg0 time.Duration) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetExpiresIn", arg0)
-}
+func (m *MockAccessResponder) SetExpiresIn(arg0 time.Duration) { _ = "STUB: not implemented"; return }
 
 // SetExpiresIn indicates an expected call of SetExpiresIn.
 func (mr *MockAccessResponderMockRecorder) SetExpiresIn(arg0 any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetExpiresIn", reflect.TypeOf((*MockAccessResponder)(nil).SetExpiresIn), arg0)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetExtra mocks base method.
-func (m *MockAccessResponder) SetExtra(key string, value any) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetExtra", key, value)
-}
+func (m *MockAccessResponder) SetExtra(key string, value any) { _ = "STUB: not implemented"; return }
 
 // SetExtra indicates an expected call of SetExtra.
 func (mr *MockAccessResponderMockRecorder) SetExtra(key, value any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetExtra", reflect.TypeOf((*MockAccessResponder)(nil).SetExtra), key, value)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetScopes mocks base method.
-func (m *MockAccessResponder) SetScopes(scopes fosite.Arguments) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetScopes", scopes)
-}
+func (m *MockAccessResponder) SetScopes(scopes fosite.Arguments) { _ = "STUB: not implemented"; return }
 
 // SetScopes indicates an expected call of SetScopes.
 func (mr *MockAccessResponderMockRecorder) SetScopes(scopes any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetScopes", reflect.TypeOf((*MockAccessResponder)(nil).SetScopes), scopes)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetTokenType mocks base method.
-func (m *MockAccessResponder) SetTokenType(tokenType string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetTokenType", tokenType)
-}
+func (m *MockAccessResponder) SetTokenType(tokenType string) { _ = "STUB: not implemented"; return }
 
 // SetTokenType indicates an expected call of SetTokenType.
 func (mr *MockAccessResponderMockRecorder) SetTokenType(tokenType any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetTokenType", reflect.TypeOf((*MockAccessResponder)(nil).SetTokenType), tokenType)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ToMap mocks base method.
-func (m *MockAccessResponder) ToMap() map[string]any {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ToMap")
-	ret0, _ := ret[0].(map[string]any)
-	return ret0
-}
+func (m *MockAccessResponder) ToMap() map[string]any { _ = "STUB: not implemented"; return nil }
 
 // ToMap indicates an expected call of ToMap.
 func (mr *MockAccessResponderMockRecorder) ToMap() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ToMap", reflect.TypeOf((*MockAccessResponder)(nil).ToMap))
+	_ = "STUB: not implemented"
+	return nil
 }

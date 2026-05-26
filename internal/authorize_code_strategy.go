@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,56 +33,49 @@ type MockAuthorizeCodeStrategyMockRecorder struct {
 
 // NewMockAuthorizeCodeStrategy creates a new mock instance.
 func NewMockAuthorizeCodeStrategy(ctrl *gomock.Controller) *MockAuthorizeCodeStrategy {
-	mock := &MockAuthorizeCodeStrategy{ctrl: ctrl}
-	mock.recorder = &MockAuthorizeCodeStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAuthorizeCodeStrategy) EXPECT() *MockAuthorizeCodeStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// AuthorizeCodeSignature mocks base method.
+	return nil
 }
 
-// AuthorizeCodeSignature mocks base method.
 func (m *MockAuthorizeCodeStrategy) AuthorizeCodeSignature(ctx context.Context, token string) string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "AuthorizeCodeSignature", ctx, token)
-	ret0, _ := ret[0].(string)
-	return ret0
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // AuthorizeCodeSignature indicates an expected call of AuthorizeCodeSignature.
 func (mr *MockAuthorizeCodeStrategyMockRecorder) AuthorizeCodeSignature(ctx, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AuthorizeCodeSignature", reflect.TypeOf((*MockAuthorizeCodeStrategy)(nil).AuthorizeCodeSignature), ctx, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateAuthorizeCode mocks base method.
 func (m *MockAuthorizeCodeStrategy) GenerateAuthorizeCode(ctx context.Context, requester fosite.Requester) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateAuthorizeCode", ctx, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateAuthorizeCode indicates an expected call of GenerateAuthorizeCode.
 func (mr *MockAuthorizeCodeStrategyMockRecorder) GenerateAuthorizeCode(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateAuthorizeCode", reflect.TypeOf((*MockAuthorizeCodeStrategy)(nil).GenerateAuthorizeCode), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAuthorizeCode mocks base method.
 func (m *MockAuthorizeCodeStrategy) ValidateAuthorizeCode(ctx context.Context, requester fosite.Requester, token string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateAuthorizeCode", ctx, requester, token)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAuthorizeCode indicates an expected call of ValidateAuthorizeCode.
 func (mr *MockAuthorizeCodeStrategyMockRecorder) ValidateAuthorizeCode(ctx, requester, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateAuthorizeCode", reflect.TypeOf((*MockAuthorizeCodeStrategy)(nil).ValidateAuthorizeCode), ctx, requester, token)
+	_ = "STUB: not implemented"
+	return nil
 }

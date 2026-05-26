@@ -7,10 +7,8 @@ import "time"
 
 // GetEffectiveLifespan either maps GrantType x TokenType to the client's configured lifespan, or returns the fallback value.
 func GetEffectiveLifespan(c Client, gt GrantType, tt TokenType, fallback time.Duration) time.Duration {
-	if clc, ok := c.(ClientWithCustomTokenLifespans); ok {
-		return clc.GetEffectiveLifespan(gt, tt, fallback)
-	}
-	return fallback
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }
 
 type ClientWithCustomTokenLifespans interface {
@@ -46,59 +44,17 @@ type DefaultClientWithCustomTokenLifespans struct {
 }
 
 func (c *DefaultClientWithCustomTokenLifespans) GetTokenLifespans() *ClientLifespanConfig {
-	return c.TokenLifespans
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *DefaultClientWithCustomTokenLifespans) SetTokenLifespans(lifespans *ClientLifespanConfig) {
-	c.TokenLifespans = lifespans
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetEffectiveLifespan either maps GrantType x TokenType to the client's configured lifespan, or returns the fallback value.
 func (c *DefaultClientWithCustomTokenLifespans) GetEffectiveLifespan(gt GrantType, tt TokenType, fallback time.Duration) time.Duration {
-	if c.TokenLifespans == nil {
-		return fallback
-	}
-	var cl *time.Duration
-	if gt == GrantTypeAuthorizationCode {
-		if tt == AccessToken {
-			cl = c.TokenLifespans.AuthorizationCodeGrantAccessTokenLifespan
-		} else if tt == IDToken {
-			cl = c.TokenLifespans.AuthorizationCodeGrantIDTokenLifespan
-		} else if tt == RefreshToken {
-			cl = c.TokenLifespans.AuthorizationCodeGrantRefreshTokenLifespan
-		}
-	} else if gt == GrantTypeClientCredentials {
-		if tt == AccessToken {
-			cl = c.TokenLifespans.ClientCredentialsGrantAccessTokenLifespan
-		}
-	} else if gt == GrantTypeImplicit {
-		if tt == AccessToken {
-			cl = c.TokenLifespans.ImplicitGrantAccessTokenLifespan
-		} else if tt == IDToken {
-			cl = c.TokenLifespans.ImplicitGrantIDTokenLifespan
-		}
-	} else if gt == GrantTypeJWTBearer {
-		if tt == AccessToken {
-			cl = c.TokenLifespans.JwtBearerGrantAccessTokenLifespan
-		}
-	} else if gt == GrantTypePassword {
-		if tt == AccessToken {
-			cl = c.TokenLifespans.PasswordGrantAccessTokenLifespan
-		} else if tt == RefreshToken {
-			cl = c.TokenLifespans.PasswordGrantRefreshTokenLifespan
-		}
-	} else if gt == GrantTypeRefreshToken {
-		if tt == AccessToken {
-			cl = c.TokenLifespans.RefreshTokenGrantAccessTokenLifespan
-		} else if tt == IDToken {
-			cl = c.TokenLifespans.RefreshTokenGrantIDTokenLifespan
-		} else if tt == RefreshToken {
-			cl = c.TokenLifespans.RefreshTokenGrantRefreshTokenLifespan
-		}
-	}
-
-	if cl == nil {
-		return fallback
-	}
-	return *cl
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }

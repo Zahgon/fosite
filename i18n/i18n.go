@@ -19,28 +19,21 @@ type MessageCatalog interface {
 // the message ID and lang. If no matching message is found, it uses
 // ID as the message itself.
 func GetMessage(c MessageCatalog, ID string, tag language.Tag, v ...interface{}) string {
-	return GetMessageOrDefault(c, ID, tag, ID, v...)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // GetMessageOrDefault is a helper func to get the translated message based on
 // the message ID and lang. If no matching message is found, it returns the
 // 'def' message.
 func GetMessageOrDefault(c MessageCatalog, ID string, tag language.Tag, def string, v ...interface{}) string {
-	if c != nil {
-		if s := c.GetMessage(ID, tag, v...); s != ID {
-			return s
-		}
-	}
-
-	return def
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // GetLangFromRequest is a helper func to get the language tag based on the
 // HTTP request and the constructed message catalog.
 func GetLangFromRequest(c MessageCatalog, r *http.Request) language.Tag {
-	if c != nil {
-		return c.GetLangFromRequest(r)
-	}
-
-	return language.English
+	_ = "STUB: not implemented"
+	return *new(language.Tag)
 }

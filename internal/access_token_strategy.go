@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,56 +33,49 @@ type MockAccessTokenStrategyMockRecorder struct {
 
 // NewMockAccessTokenStrategy creates a new mock instance.
 func NewMockAccessTokenStrategy(ctrl *gomock.Controller) *MockAccessTokenStrategy {
-	mock := &MockAccessTokenStrategy{ctrl: ctrl}
-	mock.recorder = &MockAccessTokenStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAccessTokenStrategy) EXPECT() *MockAccessTokenStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// AccessTokenSignature mocks base method.
+	return nil
 }
 
-// AccessTokenSignature mocks base method.
 func (m *MockAccessTokenStrategy) AccessTokenSignature(ctx context.Context, token string) string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "AccessTokenSignature", ctx, token)
-	ret0, _ := ret[0].(string)
-	return ret0
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // AccessTokenSignature indicates an expected call of AccessTokenSignature.
 func (mr *MockAccessTokenStrategyMockRecorder) AccessTokenSignature(ctx, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AccessTokenSignature", reflect.TypeOf((*MockAccessTokenStrategy)(nil).AccessTokenSignature), ctx, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateAccessToken mocks base method.
 func (m *MockAccessTokenStrategy) GenerateAccessToken(ctx context.Context, requester fosite.Requester) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateAccessToken", ctx, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateAccessToken indicates an expected call of GenerateAccessToken.
 func (mr *MockAccessTokenStrategyMockRecorder) GenerateAccessToken(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateAccessToken", reflect.TypeOf((*MockAccessTokenStrategy)(nil).GenerateAccessToken), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAccessToken mocks base method.
 func (m *MockAccessTokenStrategy) ValidateAccessToken(ctx context.Context, requester fosite.Requester, token string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateAccessToken", ctx, requester, token)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAccessToken indicates an expected call of ValidateAccessToken.
 func (mr *MockAccessTokenStrategyMockRecorder) ValidateAccessToken(ctx, requester, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateAccessToken", reflect.TypeOf((*MockAccessTokenStrategy)(nil).ValidateAccessToken), ctx, requester, token)
+	_ = "STUB: not implemented"
+	return nil
 }

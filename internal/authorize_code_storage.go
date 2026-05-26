@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,55 +33,49 @@ type MockAuthorizeCodeStorageMockRecorder struct {
 
 // NewMockAuthorizeCodeStorage creates a new mock instance.
 func NewMockAuthorizeCodeStorage(ctrl *gomock.Controller) *MockAuthorizeCodeStorage {
-	mock := &MockAuthorizeCodeStorage{ctrl: ctrl}
-	mock.recorder = &MockAuthorizeCodeStorageMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAuthorizeCodeStorage) EXPECT() *MockAuthorizeCodeStorageMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// CreateAuthorizeCodeSession mocks base method.
+	return nil
 }
 
-// CreateAuthorizeCodeSession mocks base method.
 func (m *MockAuthorizeCodeStorage) CreateAuthorizeCodeSession(ctx context.Context, code string, request fosite.Requester) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateAuthorizeCodeSession", ctx, code, request)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // CreateAuthorizeCodeSession indicates an expected call of CreateAuthorizeCodeSession.
 func (mr *MockAuthorizeCodeStorageMockRecorder) CreateAuthorizeCodeSession(ctx, code, request any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateAuthorizeCodeSession", reflect.TypeOf((*MockAuthorizeCodeStorage)(nil).CreateAuthorizeCodeSession), ctx, code, request)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetAuthorizeCodeSession mocks base method.
 func (m *MockAuthorizeCodeStorage) GetAuthorizeCodeSession(ctx context.Context, code string, session fosite.Session) (fosite.Requester, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetAuthorizeCodeSession", ctx, code, session)
-	ret0, _ := ret[0].(fosite.Requester)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return *new(fosite.Requester), nil
 }
 
 // GetAuthorizeCodeSession indicates an expected call of GetAuthorizeCodeSession.
 func (mr *MockAuthorizeCodeStorageMockRecorder) GetAuthorizeCodeSession(ctx, code, session any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAuthorizeCodeSession", reflect.TypeOf((*MockAuthorizeCodeStorage)(nil).GetAuthorizeCodeSession), ctx, code, session)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // InvalidateAuthorizeCodeSession mocks base method.
 func (m *MockAuthorizeCodeStorage) InvalidateAuthorizeCodeSession(ctx context.Context, code string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "InvalidateAuthorizeCodeSession", ctx, code)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // InvalidateAuthorizeCodeSession indicates an expected call of InvalidateAuthorizeCodeSession.
 func (mr *MockAuthorizeCodeStorageMockRecorder) InvalidateAuthorizeCodeSession(ctx, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "InvalidateAuthorizeCodeSession", reflect.TypeOf((*MockAuthorizeCodeStorage)(nil).InvalidateAuthorizeCodeSession), ctx, code)
+	_ = "STUB: not implemented"
+	return nil
 }

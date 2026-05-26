@@ -14,48 +14,50 @@ type PushedAuthorizeResponse struct {
 }
 
 // GetRequestURI gets
-func (a *PushedAuthorizeResponse) GetRequestURI() string {
-	return a.RequestURI
-}
+func (a *PushedAuthorizeResponse) GetRequestURI() string { _ = "STUB: not implemented"; return "" }
 
 // SetRequestURI sets
 func (a *PushedAuthorizeResponse) SetRequestURI(requestURI string) {
-	a.RequestURI = requestURI
+	_ = "STUB: not implemented"
+	return
 }
 
 // GetExpiresIn gets
 func (a *PushedAuthorizeResponse) GetExpiresIn() int {
-	return a.ExpiresIn
+	_ = "STUB: not implemented"
+
+	// SetExpiresIn sets
+	return 0
 }
 
-// SetExpiresIn sets
-func (a *PushedAuthorizeResponse) SetExpiresIn(seconds int) {
-	a.ExpiresIn = seconds
-}
+func (a *PushedAuthorizeResponse) SetExpiresIn(seconds int) { _ = "STUB: not implemented"; return }
 
 // GetHeader gets
 func (a *PushedAuthorizeResponse) GetHeader() http.Header {
-	return a.Header
+	_ = "STUB: not implemented"
+
+	// AddHeader adds
+	return *new(http.Header)
 }
 
-// AddHeader adds
-func (a *PushedAuthorizeResponse) AddHeader(key, value string) {
-	a.Header.Add(key, value)
-}
+func (a *PushedAuthorizeResponse) AddHeader(key, value string) { _ = "STUB: not implemented"; return }
 
 // SetExtra sets
 func (a *PushedAuthorizeResponse) SetExtra(key string, value interface{}) {
-	a.Extra[key] = value
+	_ = "STUB: not implemented"
+	return
+
+	// GetExtra gets
 }
 
-// GetExtra gets
 func (a *PushedAuthorizeResponse) GetExtra(key string) interface{} {
-	return a.Extra[key]
+	_ = "STUB: not implemented"
+	return nil
+
+	// ToMap converts to a map
 }
 
-// ToMap converts to a map
 func (a *PushedAuthorizeResponse) ToMap() map[string]interface{} {
-	a.Extra["request_uri"] = a.RequestURI
-	a.Extra["expires_in"] = a.ExpiresIn
-	return a.Extra
+	_ = "STUB: not implemented"
+	return nil
 }

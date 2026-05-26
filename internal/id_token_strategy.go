@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 	time "time"
 
 	fosite "github.com/ory/fosite"
@@ -35,27 +34,25 @@ type MockOpenIDConnectTokenStrategyMockRecorder struct {
 
 // NewMockOpenIDConnectTokenStrategy creates a new mock instance.
 func NewMockOpenIDConnectTokenStrategy(ctrl *gomock.Controller) *MockOpenIDConnectTokenStrategy {
-	mock := &MockOpenIDConnectTokenStrategy{ctrl: ctrl}
-	mock.recorder = &MockOpenIDConnectTokenStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockOpenIDConnectTokenStrategy) EXPECT() *MockOpenIDConnectTokenStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// GenerateIDToken mocks base method.
+	return nil
 }
 
-// GenerateIDToken mocks base method.
 func (m *MockOpenIDConnectTokenStrategy) GenerateIDToken(ctx context.Context, lifespan time.Duration, requester fosite.Requester) (string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateIDToken", ctx, lifespan, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // GenerateIDToken indicates an expected call of GenerateIDToken.
 func (mr *MockOpenIDConnectTokenStrategyMockRecorder) GenerateIDToken(ctx, lifespan, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateIDToken", reflect.TypeOf((*MockOpenIDConnectTokenStrategy)(nil).GenerateIDToken), ctx, lifespan, requester)
+	_ = "STUB: not implemented"
+	return nil
 }

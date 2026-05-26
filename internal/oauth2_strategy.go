@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,144 +33,121 @@ type MockCoreStrategyMockRecorder struct {
 
 // NewMockCoreStrategy creates a new mock instance.
 func NewMockCoreStrategy(ctrl *gomock.Controller) *MockCoreStrategy {
-	mock := &MockCoreStrategy{ctrl: ctrl}
-	mock.recorder = &MockCoreStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockCoreStrategy) EXPECT() *MockCoreStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// AccessTokenSignature mocks base method.
+	return nil
 }
 
-// AccessTokenSignature mocks base method.
 func (m *MockCoreStrategy) AccessTokenSignature(ctx context.Context, token string) string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "AccessTokenSignature", ctx, token)
-	ret0, _ := ret[0].(string)
-	return ret0
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // AccessTokenSignature indicates an expected call of AccessTokenSignature.
 func (mr *MockCoreStrategyMockRecorder) AccessTokenSignature(ctx, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AccessTokenSignature", reflect.TypeOf((*MockCoreStrategy)(nil).AccessTokenSignature), ctx, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // AuthorizeCodeSignature mocks base method.
 func (m *MockCoreStrategy) AuthorizeCodeSignature(ctx context.Context, token string) string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "AuthorizeCodeSignature", ctx, token)
-	ret0, _ := ret[0].(string)
-	return ret0
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // AuthorizeCodeSignature indicates an expected call of AuthorizeCodeSignature.
 func (mr *MockCoreStrategyMockRecorder) AuthorizeCodeSignature(ctx, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AuthorizeCodeSignature", reflect.TypeOf((*MockCoreStrategy)(nil).AuthorizeCodeSignature), ctx, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateAccessToken mocks base method.
 func (m *MockCoreStrategy) GenerateAccessToken(ctx context.Context, requester fosite.Requester) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateAccessToken", ctx, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateAccessToken indicates an expected call of GenerateAccessToken.
 func (mr *MockCoreStrategyMockRecorder) GenerateAccessToken(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateAccessToken", reflect.TypeOf((*MockCoreStrategy)(nil).GenerateAccessToken), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateAuthorizeCode mocks base method.
 func (m *MockCoreStrategy) GenerateAuthorizeCode(ctx context.Context, requester fosite.Requester) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateAuthorizeCode", ctx, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateAuthorizeCode indicates an expected call of GenerateAuthorizeCode.
 func (mr *MockCoreStrategyMockRecorder) GenerateAuthorizeCode(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateAuthorizeCode", reflect.TypeOf((*MockCoreStrategy)(nil).GenerateAuthorizeCode), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateRefreshToken mocks base method.
 func (m *MockCoreStrategy) GenerateRefreshToken(ctx context.Context, requester fosite.Requester) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateRefreshToken", ctx, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateRefreshToken indicates an expected call of GenerateRefreshToken.
 func (mr *MockCoreStrategyMockRecorder) GenerateRefreshToken(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateRefreshToken", reflect.TypeOf((*MockCoreStrategy)(nil).GenerateRefreshToken), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // RefreshTokenSignature mocks base method.
 func (m *MockCoreStrategy) RefreshTokenSignature(ctx context.Context, token string) string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "RefreshTokenSignature", ctx, token)
-	ret0, _ := ret[0].(string)
-	return ret0
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // RefreshTokenSignature indicates an expected call of RefreshTokenSignature.
 func (mr *MockCoreStrategyMockRecorder) RefreshTokenSignature(ctx, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RefreshTokenSignature", reflect.TypeOf((*MockCoreStrategy)(nil).RefreshTokenSignature), ctx, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAccessToken mocks base method.
 func (m *MockCoreStrategy) ValidateAccessToken(ctx context.Context, requester fosite.Requester, token string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateAccessToken", ctx, requester, token)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAccessToken indicates an expected call of ValidateAccessToken.
 func (mr *MockCoreStrategyMockRecorder) ValidateAccessToken(ctx, requester, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateAccessToken", reflect.TypeOf((*MockCoreStrategy)(nil).ValidateAccessToken), ctx, requester, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAuthorizeCode mocks base method.
 func (m *MockCoreStrategy) ValidateAuthorizeCode(ctx context.Context, requester fosite.Requester, token string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateAuthorizeCode", ctx, requester, token)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateAuthorizeCode indicates an expected call of ValidateAuthorizeCode.
 func (mr *MockCoreStrategyMockRecorder) ValidateAuthorizeCode(ctx, requester, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateAuthorizeCode", reflect.TypeOf((*MockCoreStrategy)(nil).ValidateAuthorizeCode), ctx, requester, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateRefreshToken mocks base method.
 func (m *MockCoreStrategy) ValidateRefreshToken(ctx context.Context, requester fosite.Requester, token string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateRefreshToken", ctx, requester, token)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateRefreshToken indicates an expected call of ValidateRefreshToken.
 func (mr *MockCoreStrategyMockRecorder) ValidateRefreshToken(ctx, requester, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateRefreshToken", reflect.TypeOf((*MockCoreStrategy)(nil).ValidateRefreshToken), ctx, requester, token)
+	_ = "STUB: not implemented"
+	return nil
 }

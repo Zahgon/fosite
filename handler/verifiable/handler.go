@@ -5,10 +5,8 @@ package verifiable
 
 import (
 	"context"
-	"time"
 
 	"github.com/ory/fosite"
-	"github.com/ory/x/errorsx"
 )
 
 const (
@@ -27,10 +25,7 @@ type Handler struct {
 var _ fosite.TokenEndpointHandler = (*Handler)(nil)
 
 func (c *Handler) HandleTokenEndpointRequest(ctx context.Context, request fosite.AccessRequester) error {
-	if !c.CanHandleTokenEndpointRequest(ctx, request) {
-		return errorsx.WithStack(fosite.ErrUnknownRequest)
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -39,27 +34,16 @@ func (c *Handler) PopulateTokenEndpointResponse(
 	request fosite.AccessRequester,
 	response fosite.AccessResponder,
 ) error {
-	if !c.CanHandleTokenEndpointRequest(ctx, request) {
-		return errorsx.WithStack(fosite.ErrUnknownRequest)
-	}
-
-	lifespan := c.Config.GetVerifiableCredentialsNonceLifespan(ctx)
-	expiry := time.Now().UTC().Add(lifespan)
-	nonce, err := c.NewNonce(ctx, response.GetAccessToken(), expiry)
-	if err != nil {
-		return err
-	}
-
-	response.SetExtra(draftNonceField, nonce)
-	response.SetExtra(draftNonceExpField, int64(lifespan.Seconds()))
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (c *Handler) CanSkipClientAuth(context.Context, fosite.AccessRequester) bool {
+	_ = "STUB: not implemented"
 	return false
 }
 
 func (c *Handler) CanHandleTokenEndpointRequest(_ context.Context, requester fosite.AccessRequester) bool {
-	return requester.GetGrantedScopes().Has("openid", draftScope)
+	_ = "STUB: not implemented"
+	return false
 }

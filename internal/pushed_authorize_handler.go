@@ -5,7 +5,6 @@ package internal
 
 import (
 	"context"
-	"reflect"
 
 	gomock "go.uber.org/mock/gomock"
 
@@ -25,26 +24,25 @@ type MockPushedAuthorizeEndpointHandlerMockRecorder struct {
 
 // NewMockPushedAuthorizeEndpointHandler creates a new mock instance
 func NewMockPushedAuthorizeEndpointHandler(ctrl *gomock.Controller) *MockPushedAuthorizeEndpointHandler {
-	mock := &MockPushedAuthorizeEndpointHandler{ctrl: ctrl}
-	mock.recorder = &MockPushedAuthorizeEndpointHandlerMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use
 func (m *MockPushedAuthorizeEndpointHandler) EXPECT() *MockPushedAuthorizeEndpointHandlerMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// HandlePushedAuthorizeEndpointRequest mocks base method
+	return nil
 }
 
-// HandlePushedAuthorizeEndpointRequest mocks base method
 func (m *MockPushedAuthorizeEndpointHandler) HandlePushedAuthorizeEndpointRequest(arg0 context.Context, arg1 fosite.AuthorizeRequester, arg2 fosite.PushedAuthorizeResponder) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "HandlePushedAuthorizeEndpointRequest", arg0, arg1, arg2)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // HandlePushedAuthorizeEndpointRequest indicates an expected call of HandlePushedAuthorizeEndpointRequest
 func (mr *MockPushedAuthorizeEndpointHandlerMockRecorder) HandlePushedAuthorizeEndpointRequest(arg0, arg1, arg2 interface{}) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HandlePushedAuthorizeEndpointRequest", reflect.TypeOf((*MockPushedAuthorizeEndpointHandler)(nil).HandlePushedAuthorizeEndpointRequest), arg0, arg1, arg2)
+	_ = "STUB: not implemented"
+	return nil
 }

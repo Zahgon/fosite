@@ -6,11 +6,8 @@ package clients
 import (
 	"context"
 	"crypto/rsa"
-	"encoding/json"
 	"io"
 	"net/http"
-	"net/url"
-	"strings"
 
 	"github.com/go-jose/go-jose/v3"
 	"github.com/go-jose/go-jose/v3/jwt"
@@ -46,89 +43,18 @@ type JWTBearerPayload struct {
 }
 
 func (c *JWTBearer) SetPrivateKey(keyID string, privateKey *rsa.PrivateKey) error {
-	jwk := jose.JSONWebKey{Key: privateKey, KeyID: keyID, Algorithm: string(jose.RS256)}
-	signingKey := jose.SigningKey{
-		Algorithm: jose.RS256,
-		Key:       jwk,
-	}
-	signerOptions := &jose.SignerOptions{}
-	signerOptions.WithType("JWT")
-
-	sig, err := jose.NewSigner(signingKey, signerOptions)
-	if err != nil {
-		return err
-	}
-
-	c.Signer = sig
-
+	_ = "STUB: not implemented"
 	return nil
 }
 
 func (c *JWTBearer) GetToken(ctx context.Context, payloadData *JWTBearerPayload, scope []string) (*Token, error) {
-	builder := jwt.Signed(c.Signer).
-		Claims(payloadData.Claims).
-		Claims(payloadData.PrivateClaims)
-
-	assertion, err := builder.CompactSerialize()
-	if err != nil {
-		return nil, err
-	}
-
-	requestBodyReader, err := c.getRequestBodyReader(assertion, scope)
-	if err != nil {
-		return nil, err
-	}
-
-	request, err := http.NewRequestWithContext(ctx, "POST", c.tokenURL, requestBodyReader)
-	if err != nil {
-		return nil, err
-	}
-
-	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-
-	response, err := c.client.Do(request)
-	if err != nil {
-		return nil, err
-	}
-
-	defer response.Body.Close()
-
-	body, err := io.ReadAll(response.Body)
-	if err != nil {
-		return nil, err
-	}
-
-	if c := response.StatusCode; c < 200 || c > 299 {
-		return nil, &RequestError{
-			Response: response,
-			Body:     body,
-		}
-	}
-
-	token := &Token{}
-
-	if err := json.Unmarshal(body, token); err != nil {
-		return nil, err
-	}
-
-	return token, err
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *JWTBearer) getRequestBodyReader(assertion string, scope []string) (io.Reader, error) {
-	data := url.Values{}
-	data.Set("grant_type", jwtBearerGrantType)
-	data.Set("assertion", string(assertion))
-
-	if len(scope) != 0 {
-		data.Set("scope", strings.Join(scope, " "))
-	}
-
-	return strings.NewReader(data.Encode()), nil
+	_ = "STUB: not implemented"
+	return *new(io.Reader), nil
 }
 
-func NewJWTBearer(tokenURL string) *JWTBearer {
-	return &JWTBearer{
-		client:   &http.Client{},
-		tokenURL: tokenURL,
-	}
-}
+func NewJWTBearer(tokenURL string) *JWTBearer { _ = "STUB: not implemented"; return nil }

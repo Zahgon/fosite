@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,55 +33,49 @@ type MockAccessTokenStorageMockRecorder struct {
 
 // NewMockAccessTokenStorage creates a new mock instance.
 func NewMockAccessTokenStorage(ctrl *gomock.Controller) *MockAccessTokenStorage {
-	mock := &MockAccessTokenStorage{ctrl: ctrl}
-	mock.recorder = &MockAccessTokenStorageMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAccessTokenStorage) EXPECT() *MockAccessTokenStorageMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// CreateAccessTokenSession mocks base method.
+	return nil
 }
 
-// CreateAccessTokenSession mocks base method.
 func (m *MockAccessTokenStorage) CreateAccessTokenSession(ctx context.Context, signature string, request fosite.Requester) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreateAccessTokenSession", ctx, signature, request)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // CreateAccessTokenSession indicates an expected call of CreateAccessTokenSession.
 func (mr *MockAccessTokenStorageMockRecorder) CreateAccessTokenSession(ctx, signature, request any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateAccessTokenSession", reflect.TypeOf((*MockAccessTokenStorage)(nil).CreateAccessTokenSession), ctx, signature, request)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DeleteAccessTokenSession mocks base method.
 func (m *MockAccessTokenStorage) DeleteAccessTokenSession(ctx context.Context, signature string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DeleteAccessTokenSession", ctx, signature)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DeleteAccessTokenSession indicates an expected call of DeleteAccessTokenSession.
 func (mr *MockAccessTokenStorageMockRecorder) DeleteAccessTokenSession(ctx, signature any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteAccessTokenSession", reflect.TypeOf((*MockAccessTokenStorage)(nil).DeleteAccessTokenSession), ctx, signature)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetAccessTokenSession mocks base method.
 func (m *MockAccessTokenStorage) GetAccessTokenSession(ctx context.Context, signature string, session fosite.Session) (fosite.Requester, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetAccessTokenSession", ctx, signature, session)
-	ret0, _ := ret[0].(fosite.Requester)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return *new(fosite.Requester), nil
 }
 
 // GetAccessTokenSession indicates an expected call of GetAccessTokenSession.
 func (mr *MockAccessTokenStorageMockRecorder) GetAccessTokenSession(ctx, signature, session any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAccessTokenSession", reflect.TypeOf((*MockAccessTokenStorage)(nil).GetAccessTokenSession), ctx, signature, session)
+	_ = "STUB: not implemented"
+	return nil
 }

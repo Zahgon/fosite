@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,56 +33,49 @@ type MockRefreshTokenStrategyMockRecorder struct {
 
 // NewMockRefreshTokenStrategy creates a new mock instance.
 func NewMockRefreshTokenStrategy(ctrl *gomock.Controller) *MockRefreshTokenStrategy {
-	mock := &MockRefreshTokenStrategy{ctrl: ctrl}
-	mock.recorder = &MockRefreshTokenStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockRefreshTokenStrategy) EXPECT() *MockRefreshTokenStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// GenerateRefreshToken mocks base method.
+	return nil
 }
 
-// GenerateRefreshToken mocks base method.
 func (m *MockRefreshTokenStrategy) GenerateRefreshToken(ctx context.Context, requester fosite.Requester) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateRefreshToken", ctx, requester)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateRefreshToken indicates an expected call of GenerateRefreshToken.
 func (mr *MockRefreshTokenStrategyMockRecorder) GenerateRefreshToken(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateRefreshToken", reflect.TypeOf((*MockRefreshTokenStrategy)(nil).GenerateRefreshToken), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // RefreshTokenSignature mocks base method.
 func (m *MockRefreshTokenStrategy) RefreshTokenSignature(ctx context.Context, token string) string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "RefreshTokenSignature", ctx, token)
-	ret0, _ := ret[0].(string)
-	return ret0
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // RefreshTokenSignature indicates an expected call of RefreshTokenSignature.
 func (mr *MockRefreshTokenStrategyMockRecorder) RefreshTokenSignature(ctx, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RefreshTokenSignature", reflect.TypeOf((*MockRefreshTokenStrategy)(nil).RefreshTokenSignature), ctx, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateRefreshToken mocks base method.
 func (m *MockRefreshTokenStrategy) ValidateRefreshToken(ctx context.Context, requester fosite.Requester, token string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateRefreshToken", ctx, requester, token)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateRefreshToken indicates an expected call of ValidateRefreshToken.
 func (mr *MockRefreshTokenStrategyMockRecorder) ValidateRefreshToken(ctx, requester, token any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateRefreshToken", reflect.TypeOf((*MockRefreshTokenStrategy)(nil).ValidateRefreshToken), ctx, requester, token)
+	_ = "STUB: not implemented"
+	return nil
 }

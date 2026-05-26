@@ -4,15 +4,10 @@
 package fosite
 
 import (
-	"strings"
 	"time"
 )
 
-func NewAccessResponse() *AccessResponse {
-	return &AccessResponse{
-		Extra: map[string]interface{}{},
-	}
-}
+func NewAccessResponse() *AccessResponse { _ = "STUB: not implemented"; return nil }
 
 type AccessResponse struct {
 	Extra       map[string]interface{}
@@ -20,40 +15,20 @@ type AccessResponse struct {
 	TokenType   string
 }
 
-func (a *AccessResponse) SetScopes(scopes Arguments) {
-	a.SetExtra("scope", strings.Join(scopes, " "))
-}
+func (a *AccessResponse) SetScopes(scopes Arguments) { _ = "STUB: not implemented"; return }
 
-func (a *AccessResponse) SetExpiresIn(expiresIn time.Duration) {
-	a.SetExtra("expires_in", int64(expiresIn/time.Second))
-}
+func (a *AccessResponse) SetExpiresIn(expiresIn time.Duration) { _ = "STUB: not implemented"; return }
 
-func (a *AccessResponse) SetExtra(key string, value interface{}) {
-	a.Extra[key] = value
-}
+func (a *AccessResponse) SetExtra(key string, value interface{}) { _ = "STUB: not implemented"; return }
 
-func (a *AccessResponse) GetExtra(key string) interface{} {
-	return a.Extra[key]
-}
+func (a *AccessResponse) GetExtra(key string) interface{} { _ = "STUB: not implemented"; return nil }
 
-func (a *AccessResponse) SetAccessToken(token string) {
-	a.AccessToken = token
-}
+func (a *AccessResponse) SetAccessToken(token string) { _ = "STUB: not implemented"; return }
 
-func (a *AccessResponse) SetTokenType(name string) {
-	a.TokenType = name
-}
+func (a *AccessResponse) SetTokenType(name string) { _ = "STUB: not implemented"; return }
 
-func (a *AccessResponse) GetAccessToken() string {
-	return a.AccessToken
-}
+func (a *AccessResponse) GetAccessToken() string { _ = "STUB: not implemented"; return "" }
 
-func (a *AccessResponse) GetTokenType() string {
-	return a.TokenType
-}
+func (a *AccessResponse) GetTokenType() string { _ = "STUB: not implemented"; return "" }
 
-func (a *AccessResponse) ToMap() map[string]interface{} {
-	a.Extra["access_token"] = a.GetAccessToken()
-	a.Extra["token_type"] = a.GetTokenType()
-	return a.Extra
-}
+func (a *AccessResponse) ToMap() map[string]interface{} { _ = "STUB: not implemented"; return nil }

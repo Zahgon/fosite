@@ -4,7 +4,6 @@
 package clients
 
 import (
-	"fmt"
 	"net/http"
 )
 
@@ -13,6 +12,4 @@ type RequestError struct {
 	Body     []byte
 }
 
-func (r *RequestError) Error() string {
-	return fmt.Sprintf("oauth2: cannot fetch token: %v\nResponse: %s", r.Response.Status, r.Body)
-}
+func (r *RequestError) Error() string { _ = "STUB: not implemented"; return "" }

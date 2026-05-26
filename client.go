@@ -105,86 +105,71 @@ type DefaultResponseModeClient struct {
 	ResponseModes []ResponseModeType `json:"response_modes"`
 }
 
-func (c *DefaultClient) GetID() string {
-	return c.ID
-}
+func (c *DefaultClient) GetID() string { _ = "STUB: not implemented"; return "" }
 
-func (c *DefaultClient) IsPublic() bool {
-	return c.Public
-}
+func (c *DefaultClient) IsPublic() bool { _ = "STUB: not implemented"; return false }
 
-func (c *DefaultClient) GetAudience() Arguments {
-	return c.Audience
-}
+func (c *DefaultClient) GetAudience() Arguments { _ = "STUB: not implemented"; return *new(Arguments) }
 
-func (c *DefaultClient) GetRedirectURIs() []string {
-	return c.RedirectURIs
-}
+func (c *DefaultClient) GetRedirectURIs() []string { _ = "STUB: not implemented"; return nil }
 
-func (c *DefaultClient) GetHashedSecret() []byte {
-	return c.Secret
-}
+func (c *DefaultClient) GetHashedSecret() []byte { _ = "STUB: not implemented"; return nil }
 
-func (c *DefaultClient) GetRotatedHashes() [][]byte {
-	return c.RotatedSecrets
-}
+func (c *DefaultClient) GetRotatedHashes() [][]byte { _ = "STUB: not implemented"; return nil }
 
-func (c *DefaultClient) GetScopes() Arguments {
-	return c.Scopes
-}
+func (c *DefaultClient) GetScopes() Arguments { _ = "STUB: not implemented"; return *new(Arguments) }
 
 func (c *DefaultClient) GetGrantTypes() Arguments {
+	_ = "STUB: not implemented"
 	// https://openid.net/specs/openid-connect-registration-1_0.html#ClientMetadata
 	//
 	// JSON array containing a list of the OAuth 2.0 Grant Types that the Client is declaring
 	// that it will restrict itself to using.
 	// If omitted, the default is that the Client will use only the authorization_code Grant Type.
-	if len(c.GrantTypes) == 0 {
-		return Arguments{"authorization_code"}
-	}
-	return Arguments(c.GrantTypes)
+	return *new(Arguments)
 }
 
 func (c *DefaultClient) GetResponseTypes() Arguments {
+	_ = "STUB: not implemented"
 	// https://openid.net/specs/openid-connect-registration-1_0.html#ClientMetadata
 	//
 	// JSON array containing a list of the OAuth 2.0 response_type values that the Client is declaring
 	// that it will restrict itself to using. If omitted, the default is that the Client will use
 	// only the code Response Type.
-	if len(c.ResponseTypes) == 0 {
-		return Arguments{"code"}
-	}
-	return Arguments(c.ResponseTypes)
+	return *new(Arguments)
 }
 
 func (c *DefaultOpenIDConnectClient) GetJSONWebKeysURI() string {
-	return c.JSONWebKeysURI
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (c *DefaultOpenIDConnectClient) GetJSONWebKeys() *jose.JSONWebKeySet {
-	return c.JSONWebKeys
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *DefaultOpenIDConnectClient) GetTokenEndpointAuthSigningAlgorithm() string {
-	if c.TokenEndpointAuthSigningAlgorithm == "" {
-		return "RS256"
-	} else {
-		return c.TokenEndpointAuthSigningAlgorithm
-	}
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (c *DefaultOpenIDConnectClient) GetRequestObjectSigningAlgorithm() string {
-	return c.RequestObjectSigningAlgorithm
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (c *DefaultOpenIDConnectClient) GetTokenEndpointAuthMethod() string {
-	return c.TokenEndpointAuthMethod
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (c *DefaultOpenIDConnectClient) GetRequestURIs() []string {
-	return c.RequestURIs
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (c *DefaultResponseModeClient) GetResponseModes() []ResponseModeType {
-	return c.ResponseModes
+	_ = "STUB: not implemented"
+	return nil
 }

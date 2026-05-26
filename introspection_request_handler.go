@@ -6,14 +6,8 @@ package fosite
 import (
 	"context"
 	"net/http"
-	"net/url"
-	"strings"
 
-	"go.opentelemetry.io/otel/trace"
 	"golang.org/x/text/language"
-
-	"github.com/ory/x/errorsx"
-	"github.com/ory/x/otelx"
 )
 
 // NewIntrospectionRequest initiates token introspection as defined in
@@ -96,76 +90,11 @@ import (
 //
 //	token=mF_9.B5f-4.1JqM&token_type_hint=access_token
 func (f *Fosite) NewIntrospectionRequest(ctx context.Context, r *http.Request, session Session) (_ IntrospectionResponder, err error) {
-	ctx, span := trace.SpanFromContext(ctx).TracerProvider().Tracer("github.com/ory/fosite").Start(ctx, "Fosite.NewIntrospectionRequest")
-	defer otelx.End(span, &err)
-
-	ctx = context.WithValue(ctx, RequestContextKey, r)
-
-	if r.Method != "POST" {
-		return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrInvalidRequest.WithHintf("HTTP method is '%s' but expected 'POST'.", r.Method))
-	} else if err := r.ParseMultipartForm(1 << 20); err != nil && err != http.ErrNotMultipart {
-		return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrInvalidRequest.WithHint("Unable to parse HTTP body, make sure to send a properly formatted form request body.").WithWrap(err).WithDebug(err.Error()))
-	} else if len(r.PostForm) == 0 {
-		return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrInvalidRequest.WithHint("The POST body can not be empty."))
-	}
-
-	token := r.PostForm.Get("token")
-	tokenTypeHint := r.PostForm.Get("token_type_hint")
-	scope := r.PostForm.Get("scope")
-	if clientToken := AccessTokenFromRequest(r); clientToken != "" {
-		if token == clientToken {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("Bearer and introspection token are identical."))
-		}
-
-		if tu, _, err := f.IntrospectToken(ctx, clientToken, AccessToken, session.Clone()); err != nil {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("HTTP Authorization header missing, malformed, or credentials used are invalid."))
-		} else if tu != "" && tu != AccessToken {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHintf("HTTP Authorization header did not provide a token of type 'access_token', got type '%s'.", tu))
-		}
-	} else {
-		id, secret, ok := r.BasicAuth()
-		if !ok {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("HTTP Authorization header missing."))
-		}
-
-		clientID, err := url.QueryUnescape(id)
-		if err != nil {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("Unable to decode OAuth 2.0 Client ID from HTTP basic authorization header, make sure it is properly encoded.").WithWrap(err).WithDebug(err.Error()))
-		}
-
-		clientSecret, err := url.QueryUnescape(secret)
-		if err != nil {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("Unable to decode OAuth 2.0 Client Secret from HTTP basic authorization header, make sure it is properly encoded.").WithWrap(err).WithDebug(err.Error()))
-		}
-
-		client, err := f.Store.GetClient(ctx, clientID)
-		if err != nil {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("Unable to find OAuth 2.0 Client from HTTP basic authorization header.").WithWrap(err).WithDebug(err.Error()))
-		}
-
-		// Enforce client authentication
-		if err := f.checkClientSecret(ctx, client, []byte(clientSecret)); err != nil {
-			return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrRequestUnauthorized.WithHint("OAuth 2.0 Client credentials are invalid."))
-		}
-	}
-
-	tu, ar, err := f.IntrospectToken(ctx, token, TokenUse(tokenTypeHint), session, RemoveEmpty(strings.Split(scope, " "))...)
-	if err != nil {
-		return &IntrospectionResponse{Active: false}, errorsx.WithStack(ErrInactiveToken.WithHint("An introspection strategy indicated that the token is inactive.").WithWrap(err).WithDebug(err.Error()))
-	}
-	accessTokenType := ""
-
-	if tu == AccessToken {
-		accessTokenType = BearerAccessToken
-	}
-
-	return &IntrospectionResponse{
-		Active:          true,
-		AccessRequester: ar,
-		TokenUse:        tu,
-		AccessTokenType: accessTokenType,
-	}, nil
+	_ = "STUB: not implemented"
+	return *new(IntrospectionResponder), nil
 }
+
+// Enforce client authentication
 
 type IntrospectionResponse struct {
 	Active          bool            `json:"active"`
@@ -175,18 +104,16 @@ type IntrospectionResponse struct {
 	Lang            language.Tag    `json:"-"`
 }
 
-func (r *IntrospectionResponse) IsActive() bool {
-	return r.Active
-}
+func (r *IntrospectionResponse) IsActive() bool { _ = "STUB: not implemented"; return false }
 
 func (r *IntrospectionResponse) GetAccessRequester() AccessRequester {
-	return r.AccessRequester
+	_ = "STUB: not implemented"
+	return *new(AccessRequester)
 }
 
 func (r *IntrospectionResponse) GetTokenUse() TokenUse {
-	return r.TokenUse
+	_ = "STUB: not implemented"
+	return *new(TokenUse)
 }
 
-func (r *IntrospectionResponse) GetAccessTokenType() string {
-	return r.AccessTokenType
-}
+func (r *IntrospectionResponse) GetAccessTokenType() string { _ = "STUB: not implemented"; return "" }

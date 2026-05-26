@@ -22,23 +22,11 @@ type HandleHelper struct {
 }
 
 func (h *HandleHelper) IssueAccessToken(ctx context.Context, defaultLifespan time.Duration, requester fosite.AccessRequester, responder fosite.AccessResponder) (signature string, err error) {
-	token, signature, err := h.AccessTokenStrategy.GenerateAccessToken(ctx, requester)
-	if err != nil {
-		return "", err
-	} else if err := h.AccessTokenStorage.CreateAccessTokenSession(ctx, signature, requester.Sanitize([]string{})); err != nil {
-		return "", err
-	}
-
-	responder.SetAccessToken(token)
-	responder.SetTokenType("bearer")
-	responder.SetExpiresIn(getExpiresIn(requester, fosite.AccessToken, defaultLifespan, time.Now().UTC()))
-	responder.SetScopes(requester.GetGrantedScopes())
-	return signature, nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 func getExpiresIn(r fosite.Requester, key fosite.TokenType, defaultLifespan time.Duration, now time.Time) time.Duration {
-	if r.GetSession().GetExpiresAt(key).IsZero() {
-		return defaultLifespan
-	}
-	return time.Duration(r.GetSession().GetExpiresAt(key).UnixNano() - now.UnixNano())
+	_ = "STUB: not implemented"
+	return *new(time.Duration)
 }

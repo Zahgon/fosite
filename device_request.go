@@ -21,23 +21,16 @@ type DeviceRequest struct {
 }
 
 func (d *DeviceRequest) GetUserCodeState() UserCodeState {
-	return d.UserCodeState
+	_ = "STUB: not implemented"
+	return *new(UserCodeState)
 }
 
-func (d *DeviceRequest) SetUserCodeState(state UserCodeState) {
-	d.UserCodeState = state
-}
+func (d *DeviceRequest) SetUserCodeState(state UserCodeState) { _ = "STUB: not implemented"; return }
 
 func (d *DeviceRequest) Sanitize(allowedParameters []string) Requester {
-	r, _ := d.Request.Sanitize(allowedParameters).(*Request)
-	d.Request = *r
-	return d
+	_ = "STUB: not implemented"
+	return *new(Requester)
 }
 
 // NewDeviceRequest returns a new device request
-func NewDeviceRequest() *DeviceRequest {
-	return &DeviceRequest{
-		UserCodeState: UserCodeUnused,
-		Request:       *NewRequest(),
-	}
-}
+func NewDeviceRequest() *DeviceRequest { _ = "STUB: not implemented"; return nil }

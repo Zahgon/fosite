@@ -15,32 +15,20 @@ type AuthorizeResponse struct {
 	code       string
 }
 
-func NewAuthorizeResponse() *AuthorizeResponse {
-	return &AuthorizeResponse{
-		Header:     http.Header{},
-		Parameters: url.Values{},
-	}
-}
+func NewAuthorizeResponse() *AuthorizeResponse { _ = "STUB: not implemented"; return nil }
 
-func (a *AuthorizeResponse) GetCode() string {
-	return a.code
-}
+func (a *AuthorizeResponse) GetCode() string { _ = "STUB: not implemented"; return "" }
 
 func (a *AuthorizeResponse) GetHeader() http.Header {
-	return a.Header
+	_ = "STUB: not implemented"
+	return *new(http.Header)
 }
 
-func (a *AuthorizeResponse) AddHeader(key, value string) {
-	a.Header.Add(key, value)
-}
+func (a *AuthorizeResponse) AddHeader(key, value string) { _ = "STUB: not implemented"; return }
 
 func (a *AuthorizeResponse) GetParameters() url.Values {
-	return a.Parameters
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
-func (a *AuthorizeResponse) AddParameter(key, value string) {
-	if key == "code" {
-		a.code = value
-	}
-	a.Parameters.Add(key, value)
-}
+func (a *AuthorizeResponse) AddParameter(key, value string) { _ = "STUB: not implemented"; return }

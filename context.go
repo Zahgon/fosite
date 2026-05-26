@@ -5,9 +5,7 @@ package fosite
 
 import "context"
 
-func NewContext() context.Context {
-	return context.Background()
-}
+func NewContext() context.Context { _ = "STUB: not implemented"; return *new(context.Context) }
 
 type ContextKey string
 

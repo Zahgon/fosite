@@ -5,11 +5,7 @@ package fosite
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
-	"strings"
-
-	"github.com/pkg/errors"
 )
 
 // WriteIntrospectionError responds with token metadata discovered by token introspection as defined in
@@ -34,23 +30,11 @@ import (
 // respond with an introspection response with the "active" field set to
 // "false" as described in Section 2.2.
 func (f *Fosite) WriteIntrospectionError(ctx context.Context, rw http.ResponseWriter, err error) {
-	if err == nil {
-		return
-	}
-
-	// Inactive token errors should never written out as an error.
-	if !errors.Is(err, ErrInactiveToken) && (errors.Is(err, ErrInvalidRequest) || errors.Is(err, ErrRequestUnauthorized)) {
-		f.writeJsonError(ctx, rw, nil, err)
-		return
-	}
-
-	rw.Header().Set("Content-Type", "application/json;charset=UTF-8")
-	rw.Header().Set("Cache-Control", "no-store")
-	rw.Header().Set("Pragma", "no-cache")
-	_ = json.NewEncoder(rw).Encode(struct {
-		Active bool `json:"active"`
-	}{Active: false})
+	_ = "STUB: not implemented"
+	return
 }
+
+// Inactive token errors should never written out as an error.
 
 // WriteIntrospectionResponse responds with an error if token introspection failed as defined in
 // https://tools.ietf.org/html/rfc7662#section-2.3
@@ -179,56 +163,8 @@ func (f *Fosite) WriteIntrospectionError(ctx context.Context, rw http.ResponseWr
 //	  "active": false
 //	}
 func (f *Fosite) WriteIntrospectionResponse(ctx context.Context, rw http.ResponseWriter, r IntrospectionResponder) {
-	rw.Header().Set("Content-Type", "application/json;charset=UTF-8")
-	rw.Header().Set("Cache-Control", "no-store")
-	rw.Header().Set("Pragma", "no-cache")
-
-	if !r.IsActive() {
-		_ = json.NewEncoder(rw).Encode(&struct {
-			Active bool `json:"active"`
-		}{Active: false})
-		return
-	}
-
-	response := map[string]interface{}{
-		"active": true,
-	}
-
-	extraClaimsSession, ok := r.GetAccessRequester().GetSession().(ExtraClaimsSession)
-	if ok {
-		extraClaims := extraClaimsSession.GetExtraClaims()
-		for name, value := range extraClaims {
-			switch name {
-			// We do not allow these to be set through extra claims.
-			case "exp", "client_id", "scope", "iat", "sub", "aud", "username":
-				continue
-			default:
-				response[name] = value
-			}
-		}
-	}
-
-	if !r.GetAccessRequester().GetSession().GetExpiresAt(AccessToken).IsZero() {
-		response["exp"] = r.GetAccessRequester().GetSession().GetExpiresAt(AccessToken).Unix()
-	}
-	if r.GetAccessRequester().GetClient().GetID() != "" {
-		response["client_id"] = r.GetAccessRequester().GetClient().GetID()
-	}
-	if len(r.GetAccessRequester().GetGrantedScopes()) > 0 {
-		response["scope"] = strings.Join(r.GetAccessRequester().GetGrantedScopes(), " ")
-	}
-	if !r.GetAccessRequester().GetRequestedAt().IsZero() {
-		response["iat"] = r.GetAccessRequester().GetRequestedAt().Unix()
-	}
-	if r.GetAccessRequester().GetSession().GetSubject() != "" {
-		response["sub"] = r.GetAccessRequester().GetSession().GetSubject()
-	}
-	if len(r.GetAccessRequester().GetGrantedAudience()) > 0 {
-		response["aud"] = r.GetAccessRequester().GetGrantedAudience()
-	}
-	if r.GetAccessRequester().GetSession().GetUsername() != "" {
-		response["username"] = r.GetAccessRequester().GetSession().GetUsername()
-	}
-
-	_ = json.NewEncoder(rw).Encode(response)
+	_ = "STUB: not implemented"
+	return
 }
+
+// We do not allow these to be set through extra claims.

@@ -28,71 +28,40 @@ type AuthorizeRequest struct {
 	Request
 }
 
-func NewAuthorizeRequest() *AuthorizeRequest {
-	return &AuthorizeRequest{
-		ResponseTypes:        Arguments{},
-		HandledResponseTypes: Arguments{},
-		Request:              *NewRequest(),
-		ResponseMode:         ResponseModeDefault,
-		// The redirect URL must be unset / nil for redirect detection to work properly:
-		// RedirectURI:          &url.URL{},
-	}
-}
+func NewAuthorizeRequest() *AuthorizeRequest { _ = "STUB: not implemented"; return nil }
 
-func (d *AuthorizeRequest) IsRedirectURIValid() bool {
-	if d.GetRedirectURI() == nil {
-		return false
-	}
+// The redirect URL must be unset / nil for redirect detection to work properly:
+// RedirectURI:          &url.URL{},
 
-	raw := d.GetRedirectURI().String()
-	if d.GetClient() == nil {
-		return false
-	}
-
-	redirectURI, err := MatchRedirectURIWithClientRedirectURIs(raw, d.GetClient())
-	if err != nil {
-		return false
-	}
-	return IsValidRedirectURI(redirectURI)
-}
+func (d *AuthorizeRequest) IsRedirectURIValid() bool { _ = "STUB: not implemented"; return false }
 
 func (d *AuthorizeRequest) GetResponseTypes() Arguments {
-	return d.ResponseTypes
+	_ = "STUB: not implemented"
+	return *new(Arguments)
 }
 
-func (d *AuthorizeRequest) GetState() string {
-	return d.State
-}
+func (d *AuthorizeRequest) GetState() string { _ = "STUB: not implemented"; return "" }
 
-func (d *AuthorizeRequest) GetRedirectURI() *url.URL {
-	return d.RedirectURI
-}
+func (d *AuthorizeRequest) GetRedirectURI() *url.URL { _ = "STUB: not implemented"; return nil }
 
-func (d *AuthorizeRequest) SetResponseTypeHandled(name string) {
-	d.HandledResponseTypes = append(d.HandledResponseTypes, name)
-}
+func (d *AuthorizeRequest) SetResponseTypeHandled(name string) { _ = "STUB: not implemented"; return }
 
 func (d *AuthorizeRequest) DidHandleAllResponseTypes() bool {
-	for _, rt := range d.ResponseTypes {
-		if !d.HandledResponseTypes.Has(rt) {
-			return false
-		}
-	}
-
-	return len(d.ResponseTypes) > 0
+	_ = "STUB: not implemented"
+	return false
 }
 
 func (d *AuthorizeRequest) GetResponseMode() ResponseModeType {
-	return d.ResponseMode
+	_ = "STUB: not implemented"
+	return *new(ResponseModeType)
 }
 
 func (d *AuthorizeRequest) SetDefaultResponseMode(defaultResponseMode ResponseModeType) {
-	if d.ResponseMode == ResponseModeDefault {
-		d.ResponseMode = defaultResponseMode
-	}
-	d.DefaultResponseMode = defaultResponseMode
+	_ = "STUB: not implemented"
+	return
 }
 
 func (d *AuthorizeRequest) GetDefaultResponseMode() ResponseModeType {
-	return d.DefaultResponseMode
+	_ = "STUB: not implemented"
+	return *new(ResponseModeType)
 }

@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,55 +33,49 @@ type MockPKCERequestStorageMockRecorder struct {
 
 // NewMockPKCERequestStorage creates a new mock instance.
 func NewMockPKCERequestStorage(ctrl *gomock.Controller) *MockPKCERequestStorage {
-	mock := &MockPKCERequestStorage{ctrl: ctrl}
-	mock.recorder = &MockPKCERequestStorageMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockPKCERequestStorage) EXPECT() *MockPKCERequestStorageMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// CreatePKCERequestSession mocks base method.
+	return nil
 }
 
-// CreatePKCERequestSession mocks base method.
 func (m *MockPKCERequestStorage) CreatePKCERequestSession(ctx context.Context, signature string, requester fosite.Requester) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CreatePKCERequestSession", ctx, signature, requester)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // CreatePKCERequestSession indicates an expected call of CreatePKCERequestSession.
 func (mr *MockPKCERequestStorageMockRecorder) CreatePKCERequestSession(ctx, signature, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreatePKCERequestSession", reflect.TypeOf((*MockPKCERequestStorage)(nil).CreatePKCERequestSession), ctx, signature, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DeletePKCERequestSession mocks base method.
 func (m *MockPKCERequestStorage) DeletePKCERequestSession(ctx context.Context, signature string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DeletePKCERequestSession", ctx, signature)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DeletePKCERequestSession indicates an expected call of DeletePKCERequestSession.
 func (mr *MockPKCERequestStorageMockRecorder) DeletePKCERequestSession(ctx, signature any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePKCERequestSession", reflect.TypeOf((*MockPKCERequestStorage)(nil).DeletePKCERequestSession), ctx, signature)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetPKCERequestSession mocks base method.
 func (m *MockPKCERequestStorage) GetPKCERequestSession(ctx context.Context, signature string, session fosite.Session) (fosite.Requester, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetPKCERequestSession", ctx, signature, session)
-	ret0, _ := ret[0].(fosite.Requester)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return *new(fosite.Requester), nil
 }
 
 // GetPKCERequestSession indicates an expected call of GetPKCERequestSession.
 func (mr *MockPKCERequestStorageMockRecorder) GetPKCERequestSession(ctx, signature, session any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPKCERequestSession", reflect.TypeOf((*MockPKCERequestStorage)(nil).GetPKCERequestSession), ctx, signature, session)
+	_ = "STUB: not implemented"
+	return nil
 }

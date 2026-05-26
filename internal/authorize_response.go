@@ -15,7 +15,6 @@ package internal
 import (
 	http "net/http"
 	url "net/url"
-	reflect "reflect"
 
 	gomock "go.uber.org/mock/gomock"
 )
@@ -34,78 +33,64 @@ type MockAuthorizeResponderMockRecorder struct {
 
 // NewMockAuthorizeResponder creates a new mock instance.
 func NewMockAuthorizeResponder(ctrl *gomock.Controller) *MockAuthorizeResponder {
-	mock := &MockAuthorizeResponder{ctrl: ctrl}
-	mock.recorder = &MockAuthorizeResponderMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAuthorizeResponder) EXPECT() *MockAuthorizeResponderMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// AddHeader mocks base method.
+	return nil
 }
 
-// AddHeader mocks base method.
-func (m *MockAuthorizeResponder) AddHeader(key, value string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "AddHeader", key, value)
-}
+func (m *MockAuthorizeResponder) AddHeader(key, value string) { _ = "STUB: not implemented"; return }
 
 // AddHeader indicates an expected call of AddHeader.
 func (mr *MockAuthorizeResponderMockRecorder) AddHeader(key, value any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddHeader", reflect.TypeOf((*MockAuthorizeResponder)(nil).AddHeader), key, value)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // AddParameter mocks base method.
-func (m *MockAuthorizeResponder) AddParameter(key, value string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "AddParameter", key, value)
-}
+func (m *MockAuthorizeResponder) AddParameter(key, value string) { _ = "STUB: not implemented"; return }
 
 // AddParameter indicates an expected call of AddParameter.
 func (mr *MockAuthorizeResponderMockRecorder) AddParameter(key, value any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddParameter", reflect.TypeOf((*MockAuthorizeResponder)(nil).AddParameter), key, value)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetCode mocks base method.
-func (m *MockAuthorizeResponder) GetCode() string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetCode")
-	ret0, _ := ret[0].(string)
-	return ret0
-}
+func (m *MockAuthorizeResponder) GetCode() string { _ = "STUB: not implemented"; return "" }
 
 // GetCode indicates an expected call of GetCode.
 func (mr *MockAuthorizeResponderMockRecorder) GetCode() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetCode", reflect.TypeOf((*MockAuthorizeResponder)(nil).GetCode))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetHeader mocks base method.
 func (m *MockAuthorizeResponder) GetHeader() http.Header {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetHeader")
-	ret0, _ := ret[0].(http.Header)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(http.Header)
 }
 
 // GetHeader indicates an expected call of GetHeader.
 func (mr *MockAuthorizeResponderMockRecorder) GetHeader() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetHeader", reflect.TypeOf((*MockAuthorizeResponder)(nil).GetHeader))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetParameters mocks base method.
 func (m *MockAuthorizeResponder) GetParameters() url.Values {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetParameters")
-	ret0, _ := ret[0].(url.Values)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // GetParameters indicates an expected call of GetParameters.
 func (mr *MockAuthorizeResponderMockRecorder) GetParameters() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetParameters", reflect.TypeOf((*MockAuthorizeResponder)(nil).GetParameters))
+	_ = "STUB: not implemented"
+	return nil
 }

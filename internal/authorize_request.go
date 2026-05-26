@@ -14,7 +14,6 @@ package internal
 
 import (
 	url "net/url"
-	reflect "reflect"
 	time "time"
 
 	fosite "github.com/ory/fosite"
@@ -35,370 +34,316 @@ type MockAuthorizeRequesterMockRecorder struct {
 
 // NewMockAuthorizeRequester creates a new mock instance.
 func NewMockAuthorizeRequester(ctrl *gomock.Controller) *MockAuthorizeRequester {
-	mock := &MockAuthorizeRequester{ctrl: ctrl}
-	mock.recorder = &MockAuthorizeRequesterMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockAuthorizeRequester) EXPECT() *MockAuthorizeRequesterMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// AppendRequestedScope mocks base method.
+	return nil
 }
 
-// AppendRequestedScope mocks base method.
 func (m *MockAuthorizeRequester) AppendRequestedScope(scope string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "AppendRequestedScope", scope)
+	_ = "STUB: not implemented"
+	return
 }
 
 // AppendRequestedScope indicates an expected call of AppendRequestedScope.
 func (mr *MockAuthorizeRequesterMockRecorder) AppendRequestedScope(scope any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AppendRequestedScope", reflect.TypeOf((*MockAuthorizeRequester)(nil).AppendRequestedScope), scope)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // DidHandleAllResponseTypes mocks base method.
 func (m *MockAuthorizeRequester) DidHandleAllResponseTypes() bool {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DidHandleAllResponseTypes")
-	ret0, _ := ret[0].(bool)
-	return ret0
+	_ = "STUB: not implemented"
+	return false
 }
 
 // DidHandleAllResponseTypes indicates an expected call of DidHandleAllResponseTypes.
 func (mr *MockAuthorizeRequesterMockRecorder) DidHandleAllResponseTypes() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DidHandleAllResponseTypes", reflect.TypeOf((*MockAuthorizeRequester)(nil).DidHandleAllResponseTypes))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetClient mocks base method.
 func (m *MockAuthorizeRequester) GetClient() fosite.Client {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetClient")
-	ret0, _ := ret[0].(fosite.Client)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Client)
 }
 
 // GetClient indicates an expected call of GetClient.
 func (mr *MockAuthorizeRequesterMockRecorder) GetClient() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetClient", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetClient))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetDefaultResponseMode mocks base method.
 func (m *MockAuthorizeRequester) GetDefaultResponseMode() fosite.ResponseModeType {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetDefaultResponseMode")
-	ret0, _ := ret[0].(fosite.ResponseModeType)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.ResponseModeType)
 }
 
 // GetDefaultResponseMode indicates an expected call of GetDefaultResponseMode.
 func (mr *MockAuthorizeRequesterMockRecorder) GetDefaultResponseMode() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDefaultResponseMode", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetDefaultResponseMode))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetGrantedAudience mocks base method.
 func (m *MockAuthorizeRequester) GetGrantedAudience() fosite.Arguments {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetGrantedAudience")
-	ret0, _ := ret[0].(fosite.Arguments)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Arguments)
 }
 
 // GetGrantedAudience indicates an expected call of GetGrantedAudience.
 func (mr *MockAuthorizeRequesterMockRecorder) GetGrantedAudience() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGrantedAudience", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetGrantedAudience))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetGrantedScopes mocks base method.
 func (m *MockAuthorizeRequester) GetGrantedScopes() fosite.Arguments {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetGrantedScopes")
-	ret0, _ := ret[0].(fosite.Arguments)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Arguments)
 }
 
 // GetGrantedScopes indicates an expected call of GetGrantedScopes.
 func (mr *MockAuthorizeRequesterMockRecorder) GetGrantedScopes() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetGrantedScopes", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetGrantedScopes))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetID mocks base method.
-func (m *MockAuthorizeRequester) GetID() string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetID")
-	ret0, _ := ret[0].(string)
-	return ret0
-}
+func (m *MockAuthorizeRequester) GetID() string { _ = "STUB: not implemented"; return "" }
 
 // GetID indicates an expected call of GetID.
 func (mr *MockAuthorizeRequesterMockRecorder) GetID() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetID", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetID))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRedirectURI mocks base method.
-func (m *MockAuthorizeRequester) GetRedirectURI() *url.URL {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRedirectURI")
-	ret0, _ := ret[0].(*url.URL)
-	return ret0
-}
+func (m *MockAuthorizeRequester) GetRedirectURI() *url.URL { _ = "STUB: not implemented"; return nil }
 
 // GetRedirectURI indicates an expected call of GetRedirectURI.
 func (mr *MockAuthorizeRequesterMockRecorder) GetRedirectURI() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRedirectURI", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetRedirectURI))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRequestForm mocks base method.
 func (m *MockAuthorizeRequester) GetRequestForm() url.Values {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRequestForm")
-	ret0, _ := ret[0].(url.Values)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(url.Values)
 }
 
 // GetRequestForm indicates an expected call of GetRequestForm.
 func (mr *MockAuthorizeRequesterMockRecorder) GetRequestForm() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRequestForm", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetRequestForm))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRequestedAt mocks base method.
 func (m *MockAuthorizeRequester) GetRequestedAt() time.Time {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRequestedAt")
-	ret0, _ := ret[0].(time.Time)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }
 
 // GetRequestedAt indicates an expected call of GetRequestedAt.
 func (mr *MockAuthorizeRequesterMockRecorder) GetRequestedAt() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRequestedAt", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetRequestedAt))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRequestedAudience mocks base method.
 func (m *MockAuthorizeRequester) GetRequestedAudience() fosite.Arguments {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRequestedAudience")
-	ret0, _ := ret[0].(fosite.Arguments)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Arguments)
 }
 
 // GetRequestedAudience indicates an expected call of GetRequestedAudience.
 func (mr *MockAuthorizeRequesterMockRecorder) GetRequestedAudience() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRequestedAudience", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetRequestedAudience))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetRequestedScopes mocks base method.
 func (m *MockAuthorizeRequester) GetRequestedScopes() fosite.Arguments {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetRequestedScopes")
-	ret0, _ := ret[0].(fosite.Arguments)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Arguments)
 }
 
 // GetRequestedScopes indicates an expected call of GetRequestedScopes.
 func (mr *MockAuthorizeRequesterMockRecorder) GetRequestedScopes() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRequestedScopes", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetRequestedScopes))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetResponseMode mocks base method.
 func (m *MockAuthorizeRequester) GetResponseMode() fosite.ResponseModeType {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetResponseMode")
-	ret0, _ := ret[0].(fosite.ResponseModeType)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.ResponseModeType)
 }
 
 // GetResponseMode indicates an expected call of GetResponseMode.
 func (mr *MockAuthorizeRequesterMockRecorder) GetResponseMode() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetResponseMode", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetResponseMode))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetResponseTypes mocks base method.
 func (m *MockAuthorizeRequester) GetResponseTypes() fosite.Arguments {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetResponseTypes")
-	ret0, _ := ret[0].(fosite.Arguments)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Arguments)
 }
 
 // GetResponseTypes indicates an expected call of GetResponseTypes.
 func (mr *MockAuthorizeRequesterMockRecorder) GetResponseTypes() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetResponseTypes", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetResponseTypes))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetSession mocks base method.
 func (m *MockAuthorizeRequester) GetSession() fosite.Session {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetSession")
-	ret0, _ := ret[0].(fosite.Session)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Session)
 }
 
 // GetSession indicates an expected call of GetSession.
 func (mr *MockAuthorizeRequesterMockRecorder) GetSession() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetSession", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetSession))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetState mocks base method.
-func (m *MockAuthorizeRequester) GetState() string {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetState")
-	ret0, _ := ret[0].(string)
-	return ret0
-}
+func (m *MockAuthorizeRequester) GetState() string { _ = "STUB: not implemented"; return "" }
 
 // GetState indicates an expected call of GetState.
 func (mr *MockAuthorizeRequesterMockRecorder) GetState() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetState", reflect.TypeOf((*MockAuthorizeRequester)(nil).GetState))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GrantAudience mocks base method.
-func (m *MockAuthorizeRequester) GrantAudience(audience string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "GrantAudience", audience)
-}
+func (m *MockAuthorizeRequester) GrantAudience(audience string) { _ = "STUB: not implemented"; return }
 
 // GrantAudience indicates an expected call of GrantAudience.
 func (mr *MockAuthorizeRequesterMockRecorder) GrantAudience(audience any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GrantAudience", reflect.TypeOf((*MockAuthorizeRequester)(nil).GrantAudience), audience)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GrantScope mocks base method.
-func (m *MockAuthorizeRequester) GrantScope(scope string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "GrantScope", scope)
-}
+func (m *MockAuthorizeRequester) GrantScope(scope string) { _ = "STUB: not implemented"; return }
 
 // GrantScope indicates an expected call of GrantScope.
 func (mr *MockAuthorizeRequesterMockRecorder) GrantScope(scope any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GrantScope", reflect.TypeOf((*MockAuthorizeRequester)(nil).GrantScope), scope)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // IsRedirectURIValid mocks base method.
-func (m *MockAuthorizeRequester) IsRedirectURIValid() bool {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "IsRedirectURIValid")
-	ret0, _ := ret[0].(bool)
-	return ret0
-}
+func (m *MockAuthorizeRequester) IsRedirectURIValid() bool { _ = "STUB: not implemented"; return false }
 
 // IsRedirectURIValid indicates an expected call of IsRedirectURIValid.
 func (mr *MockAuthorizeRequesterMockRecorder) IsRedirectURIValid() *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "IsRedirectURIValid", reflect.TypeOf((*MockAuthorizeRequester)(nil).IsRedirectURIValid))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Merge mocks base method.
 func (m *MockAuthorizeRequester) Merge(requester fosite.Requester) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "Merge", requester)
+	_ = "STUB: not implemented"
+	return
 }
 
 // Merge indicates an expected call of Merge.
 func (mr *MockAuthorizeRequesterMockRecorder) Merge(requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Merge", reflect.TypeOf((*MockAuthorizeRequester)(nil).Merge), requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Sanitize mocks base method.
 func (m *MockAuthorizeRequester) Sanitize(allowedParameters []string) fosite.Requester {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "Sanitize", allowedParameters)
-	ret0, _ := ret[0].(fosite.Requester)
-	return ret0
+	_ = "STUB: not implemented"
+	return *new(fosite.Requester)
 }
 
 // Sanitize indicates an expected call of Sanitize.
 func (mr *MockAuthorizeRequesterMockRecorder) Sanitize(allowedParameters any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Sanitize", reflect.TypeOf((*MockAuthorizeRequester)(nil).Sanitize), allowedParameters)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetDefaultResponseMode mocks base method.
 func (m *MockAuthorizeRequester) SetDefaultResponseMode(responseMode fosite.ResponseModeType) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetDefaultResponseMode", responseMode)
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetDefaultResponseMode indicates an expected call of SetDefaultResponseMode.
 func (mr *MockAuthorizeRequesterMockRecorder) SetDefaultResponseMode(responseMode any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetDefaultResponseMode", reflect.TypeOf((*MockAuthorizeRequester)(nil).SetDefaultResponseMode), responseMode)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetID mocks base method.
-func (m *MockAuthorizeRequester) SetID(id string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetID", id)
-}
+func (m *MockAuthorizeRequester) SetID(id string) { _ = "STUB: not implemented"; return }
 
 // SetID indicates an expected call of SetID.
 func (mr *MockAuthorizeRequesterMockRecorder) SetID(id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetID", reflect.TypeOf((*MockAuthorizeRequester)(nil).SetID), id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetRequestedAudience mocks base method.
 func (m *MockAuthorizeRequester) SetRequestedAudience(audience fosite.Arguments) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetRequestedAudience", audience)
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetRequestedAudience indicates an expected call of SetRequestedAudience.
 func (mr *MockAuthorizeRequesterMockRecorder) SetRequestedAudience(audience any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetRequestedAudience", reflect.TypeOf((*MockAuthorizeRequester)(nil).SetRequestedAudience), audience)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetRequestedScopes mocks base method.
 func (m *MockAuthorizeRequester) SetRequestedScopes(scopes fosite.Arguments) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetRequestedScopes", scopes)
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetRequestedScopes indicates an expected call of SetRequestedScopes.
 func (mr *MockAuthorizeRequesterMockRecorder) SetRequestedScopes(scopes any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetRequestedScopes", reflect.TypeOf((*MockAuthorizeRequester)(nil).SetRequestedScopes), scopes)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetResponseTypeHandled mocks base method.
 func (m *MockAuthorizeRequester) SetResponseTypeHandled(responseType string) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetResponseTypeHandled", responseType)
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetResponseTypeHandled indicates an expected call of SetResponseTypeHandled.
 func (mr *MockAuthorizeRequesterMockRecorder) SetResponseTypeHandled(responseType any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetResponseTypeHandled", reflect.TypeOf((*MockAuthorizeRequester)(nil).SetResponseTypeHandled), responseType)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetSession mocks base method.
 func (m *MockAuthorizeRequester) SetSession(session fosite.Session) {
-	m.ctrl.T.Helper()
-	m.ctrl.Call(m, "SetSession", session)
+	_ = "STUB: not implemented"
+	return
 }
 
 // SetSession indicates an expected call of SetSession.
 func (mr *MockAuthorizeRequesterMockRecorder) SetSession(session any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetSession", reflect.TypeOf((*MockAuthorizeRequester)(nil).SetSession), session)
+	_ = "STUB: not implemented"
+	return nil
 }

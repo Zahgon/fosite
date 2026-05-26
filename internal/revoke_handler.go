@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,26 +33,25 @@ type MockRevocationHandlerMockRecorder struct {
 
 // NewMockRevocationHandler creates a new mock instance.
 func NewMockRevocationHandler(ctrl *gomock.Controller) *MockRevocationHandler {
-	mock := &MockRevocationHandler{ctrl: ctrl}
-	mock.recorder = &MockRevocationHandlerMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockRevocationHandler) EXPECT() *MockRevocationHandlerMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// RevokeToken mocks base method.
+	return nil
 }
 
-// RevokeToken mocks base method.
 func (m *MockRevocationHandler) RevokeToken(ctx context.Context, token string, tokenType fosite.TokenType, client fosite.Client) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "RevokeToken", ctx, token, tokenType, client)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // RevokeToken indicates an expected call of RevokeToken.
 func (mr *MockRevocationHandlerMockRecorder) RevokeToken(ctx, token, tokenType, client any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RevokeToken", reflect.TypeOf((*MockRevocationHandler)(nil).RevokeToken), ctx, token, tokenType, client)
+	_ = "STUB: not implemented"
+	return nil
 }

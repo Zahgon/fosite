@@ -7,7 +7,6 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/google/uuid"
 	"golang.org/x/text/language"
 )
 
@@ -25,161 +24,52 @@ type Request struct {
 	Lang              language.Tag `json:"-"`
 }
 
-func NewRequest() *Request {
-	return &Request{
-		Client:            &DefaultClient{},
-		RequestedScope:    Arguments{},
-		RequestedAudience: Arguments{},
-		GrantedAudience:   Arguments{},
-		GrantedScope:      Arguments{},
-		Form:              url.Values{},
-		RequestedAt:       time.Now().UTC(),
-	}
-}
+func NewRequest() *Request { _ = "STUB: not implemented"; return nil }
 
-func (a *Request) GetID() string {
-	if a.ID == "" {
-		a.ID = uuid.New().String()
-	}
-	return a.ID
-}
+func (a *Request) GetID() string { _ = "STUB: not implemented"; return "" }
 
-func (a *Request) SetID(id string) {
-	a.ID = id
-}
+func (a *Request) SetID(id string) { _ = "STUB: not implemented"; return }
 
-func (a *Request) GetRequestForm() url.Values {
-	return a.Form
-}
+func (a *Request) GetRequestForm() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
-func (a *Request) GetRequestedAt() time.Time {
-	return a.RequestedAt
-}
+func (a *Request) GetRequestedAt() time.Time { _ = "STUB: not implemented"; return *new(time.Time) }
 
-func (a *Request) GetClient() Client {
-	return a.Client
-}
+func (a *Request) GetClient() Client { _ = "STUB: not implemented"; return *new(Client) }
 
-func (a *Request) GetRequestedScopes() Arguments {
-	return a.RequestedScope
-}
+func (a *Request) GetRequestedScopes() Arguments { _ = "STUB: not implemented"; return *new(Arguments) }
 
-func (a *Request) SetRequestedScopes(s Arguments) {
-	a.RequestedScope = nil
-	for _, scope := range s {
-		a.AppendRequestedScope(scope)
-	}
-}
+func (a *Request) SetRequestedScopes(s Arguments) { _ = "STUB: not implemented"; return }
 
-func (a *Request) SetRequestedAudience(s Arguments) {
-	a.RequestedAudience = nil
-	for _, scope := range s {
-		a.AppendRequestedAudience(scope)
-	}
-}
+func (a *Request) SetRequestedAudience(s Arguments) { _ = "STUB: not implemented"; return }
 
-func (a *Request) AppendRequestedScope(scope string) {
-	for _, has := range a.RequestedScope {
-		if scope == has {
-			return
-		}
-	}
-	a.RequestedScope = append(a.RequestedScope, scope)
-}
+func (a *Request) AppendRequestedScope(scope string) { _ = "STUB: not implemented"; return }
 
-func (a *Request) AppendRequestedAudience(audience string) {
-	for _, has := range a.RequestedAudience {
-		if audience == has {
-			return
-		}
-	}
-	a.RequestedAudience = append(a.RequestedAudience, audience)
-}
+func (a *Request) AppendRequestedAudience(audience string) { _ = "STUB: not implemented"; return }
 
 func (a *Request) GetRequestedAudience() (audience Arguments) {
-	return a.RequestedAudience
+	_ = "STUB: not implemented"
+	return *new(Arguments)
 }
 
-func (a *Request) GrantAudience(audience string) {
-	for _, has := range a.GrantedAudience {
-		if audience == has {
-			return
-		}
-	}
-	a.GrantedAudience = append(a.GrantedAudience, audience)
-}
+func (a *Request) GrantAudience(audience string) { _ = "STUB: not implemented"; return }
 
-func (a *Request) GetGrantedScopes() Arguments {
-	return a.GrantedScope
-}
+func (a *Request) GetGrantedScopes() Arguments { _ = "STUB: not implemented"; return *new(Arguments) }
 
-func (a *Request) GetGrantedAudience() Arguments {
-	return a.GrantedAudience
-}
+func (a *Request) GetGrantedAudience() Arguments { _ = "STUB: not implemented"; return *new(Arguments) }
 
-func (a *Request) GrantScope(scope string) {
-	for _, has := range a.GrantedScope {
-		if scope == has {
-			return
-		}
-	}
-	a.GrantedScope = append(a.GrantedScope, scope)
-}
+func (a *Request) GrantScope(scope string) { _ = "STUB: not implemented"; return }
 
-func (a *Request) SetSession(session Session) {
-	a.Session = session
-}
+func (a *Request) SetSession(session Session) { _ = "STUB: not implemented"; return }
 
-func (a *Request) GetSession() Session {
-	return a.Session
-}
+func (a *Request) GetSession() Session { _ = "STUB: not implemented"; return *new(Session) }
 
-func (a *Request) Merge(request Requester) {
-	for _, scope := range request.GetRequestedScopes() {
-		a.AppendRequestedScope(scope)
-	}
-	for _, scope := range request.GetGrantedScopes() {
-		a.GrantScope(scope)
-	}
-
-	for _, aud := range request.GetRequestedAudience() {
-		a.AppendRequestedAudience(aud)
-	}
-	for _, aud := range request.GetGrantedAudience() {
-		a.GrantAudience(aud)
-	}
-
-	a.ID = request.GetID()
-	a.RequestedAt = request.GetRequestedAt()
-	a.Client = request.GetClient()
-	a.Session = request.GetSession()
-
-	for k, v := range request.GetRequestForm() {
-		a.Form[k] = v
-	}
-}
+func (a *Request) Merge(request Requester) { _ = "STUB: not implemented"; return }
 
 var defaultAllowedParameters = []string{"grant_type", "response_type", "scope", "client_id"}
 
 func (a *Request) Sanitize(allowedParameters []string) Requester {
-	b := new(Request)
-	allowed := map[string]bool{}
-	for _, v := range append(allowedParameters, defaultAllowedParameters...) {
-		allowed[v] = true
-	}
-
-	*b = *a
-	b.ID = a.GetID()
-	b.Form = url.Values{}
-	for k := range a.Form {
-		if allowed[k] {
-			b.Form[k] = a.Form[k]
-		}
-	}
-
-	return b
+	_ = "STUB: not implemented"
+	return *new(Requester)
 }
 
-func (a *Request) GetLang() language.Tag {
-	return a.Lang
-}
+func (a *Request) GetLang() language.Tag { _ = "STUB: not implemented"; return *new(language.Tag) }

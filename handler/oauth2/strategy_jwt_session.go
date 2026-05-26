@@ -6,8 +6,6 @@ package oauth2
 import (
 	"time"
 
-	"github.com/mohae/deepcopy"
-
 	"github.com/ory/fosite"
 	"github.com/ory/fosite/token/jwt"
 )
@@ -32,71 +30,32 @@ type JWTSession struct {
 }
 
 func (j *JWTSession) GetJWTClaims() jwt.JWTClaimsContainer {
-	if j.JWTClaims == nil {
-		j.JWTClaims = &jwt.JWTClaims{}
-	}
-	return j.JWTClaims
+	_ = "STUB: not implemented"
+	return *new(jwt.JWTClaimsContainer)
 }
 
-func (j *JWTSession) GetJWTHeader() *jwt.Headers {
-	if j.JWTHeader == nil {
-		j.JWTHeader = &jwt.Headers{}
-	}
-	return j.JWTHeader
-}
+func (j *JWTSession) GetJWTHeader() *jwt.Headers { _ = "STUB: not implemented"; return nil }
 
 func (j *JWTSession) SetExpiresAt(key fosite.TokenType, exp time.Time) {
-	if j.ExpiresAt == nil {
-		j.ExpiresAt = make(map[fosite.TokenType]time.Time)
-	}
-	j.ExpiresAt[key] = exp
+	_ = "STUB: not implemented"
+	return
 }
 
 func (j *JWTSession) GetExpiresAt(key fosite.TokenType) time.Time {
-	if j.ExpiresAt == nil {
-		j.ExpiresAt = make(map[fosite.TokenType]time.Time)
-	}
-
-	if _, ok := j.ExpiresAt[key]; !ok {
-		return time.Time{}
-	}
-	return j.ExpiresAt[key]
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }
 
-func (j *JWTSession) GetUsername() string {
-	if j == nil {
-		return ""
-	}
-	return j.Username
-}
+func (j *JWTSession) GetUsername() string { _ = "STUB: not implemented"; return "" }
 
-func (j *JWTSession) SetSubject(subject string) {
-	j.Subject = subject
-}
+func (j *JWTSession) SetSubject(subject string) { _ = "STUB: not implemented"; return }
 
-func (j *JWTSession) GetSubject() string {
-	if j == nil {
-		return ""
-	}
+func (j *JWTSession) GetSubject() string { _ = "STUB: not implemented"; return "" }
 
-	return j.Subject
-}
-
-func (j *JWTSession) Clone() fosite.Session {
-	if j == nil {
-		return nil
-	}
-
-	return deepcopy.Copy(j).(fosite.Session)
-}
+func (j *JWTSession) Clone() fosite.Session { _ = "STUB: not implemented"; return *new(fosite.Session) }
 
 // GetExtraClaims implements ExtraClaimsSession for JWTSession.
 // The returned value is a copy of JWTSession claims.
-func (s *JWTSession) GetExtraClaims() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
+func (s *JWTSession) GetExtraClaims() map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
-	// We make a clone so that WithScopeField does not change the original value.
-	return s.Clone().(*JWTSession).GetJWTClaims().WithScopeField(jwt.JWTScopeFieldString).ToMapClaims()
-}
+// We make a clone so that WithScopeField does not change the original value.

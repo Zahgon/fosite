@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	gomock "go.uber.org/mock/gomock"
 )
@@ -33,27 +32,25 @@ type MockDeviceRateLimitStrategyMockRecorder struct {
 
 // NewMockDeviceRateLimitStrategy creates a new mock instance.
 func NewMockDeviceRateLimitStrategy(ctrl *gomock.Controller) *MockDeviceRateLimitStrategy {
-	mock := &MockDeviceRateLimitStrategy{ctrl: ctrl}
-	mock.recorder = &MockDeviceRateLimitStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockDeviceRateLimitStrategy) EXPECT() *MockDeviceRateLimitStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// ShouldRateLimit mocks base method.
+	return nil
 }
 
-// ShouldRateLimit mocks base method.
 func (m *MockDeviceRateLimitStrategy) ShouldRateLimit(ctx context.Context, code string) (bool, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ShouldRateLimit", ctx, code)
-	ret0, _ := ret[0].(bool)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 // ShouldRateLimit indicates an expected call of ShouldRateLimit.
 func (mr *MockDeviceRateLimitStrategyMockRecorder) ShouldRateLimit(ctx, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ShouldRateLimit", reflect.TypeOf((*MockDeviceRateLimitStrategy)(nil).ShouldRateLimit), ctx, code)
+	_ = "STUB: not implemented"
+	return nil
 }

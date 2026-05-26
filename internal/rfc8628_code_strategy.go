@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,117 +33,97 @@ type MockRFC8628CodeStrategyMockRecorder struct {
 
 // NewMockRFC8628CodeStrategy creates a new mock instance.
 func NewMockRFC8628CodeStrategy(ctrl *gomock.Controller) *MockRFC8628CodeStrategy {
-	mock := &MockRFC8628CodeStrategy{ctrl: ctrl}
-	mock.recorder = &MockRFC8628CodeStrategyMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockRFC8628CodeStrategy) EXPECT() *MockRFC8628CodeStrategyMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// DeviceCodeSignature mocks base method.
+	return nil
 }
 
-// DeviceCodeSignature mocks base method.
 func (m *MockRFC8628CodeStrategy) DeviceCodeSignature(ctx context.Context, code string) (string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "DeviceCodeSignature", ctx, code)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // DeviceCodeSignature indicates an expected call of DeviceCodeSignature.
 func (mr *MockRFC8628CodeStrategyMockRecorder) DeviceCodeSignature(ctx, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeviceCodeSignature", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).DeviceCodeSignature), ctx, code)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateDeviceCode mocks base method.
 func (m *MockRFC8628CodeStrategy) GenerateDeviceCode(ctx context.Context) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateDeviceCode", ctx)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateDeviceCode indicates an expected call of GenerateDeviceCode.
 func (mr *MockRFC8628CodeStrategyMockRecorder) GenerateDeviceCode(ctx any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateDeviceCode", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).GenerateDeviceCode), ctx)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GenerateUserCode mocks base method.
 func (m *MockRFC8628CodeStrategy) GenerateUserCode(ctx context.Context) (string, string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GenerateUserCode", ctx)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(string)
-	ret2, _ := ret[2].(error)
-	return ret0, ret1, ret2
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 // GenerateUserCode indicates an expected call of GenerateUserCode.
 func (mr *MockRFC8628CodeStrategyMockRecorder) GenerateUserCode(ctx any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GenerateUserCode", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).GenerateUserCode), ctx)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ShouldRateLimit mocks base method.
 func (m *MockRFC8628CodeStrategy) ShouldRateLimit(ctx context.Context, code string) (bool, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ShouldRateLimit", ctx, code)
-	ret0, _ := ret[0].(bool)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return false, nil
 }
 
 // ShouldRateLimit indicates an expected call of ShouldRateLimit.
 func (mr *MockRFC8628CodeStrategyMockRecorder) ShouldRateLimit(ctx, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ShouldRateLimit", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).ShouldRateLimit), ctx, code)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // UserCodeSignature mocks base method.
 func (m *MockRFC8628CodeStrategy) UserCodeSignature(ctx context.Context, code string) (string, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "UserCodeSignature", ctx, code)
-	ret0, _ := ret[0].(string)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // UserCodeSignature indicates an expected call of UserCodeSignature.
 func (mr *MockRFC8628CodeStrategyMockRecorder) UserCodeSignature(ctx, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UserCodeSignature", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).UserCodeSignature), ctx, code)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateDeviceCode mocks base method.
 func (m *MockRFC8628CodeStrategy) ValidateDeviceCode(ctx context.Context, r fosite.DeviceRequester, code string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateDeviceCode", ctx, r, code)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateDeviceCode indicates an expected call of ValidateDeviceCode.
 func (mr *MockRFC8628CodeStrategyMockRecorder) ValidateDeviceCode(ctx, r, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateDeviceCode", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).ValidateDeviceCode), ctx, r, code)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateUserCode mocks base method.
 func (m *MockRFC8628CodeStrategy) ValidateUserCode(ctx context.Context, r fosite.DeviceRequester, code string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ValidateUserCode", ctx, r, code)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ValidateUserCode indicates an expected call of ValidateUserCode.
 func (mr *MockRFC8628CodeStrategyMockRecorder) ValidateUserCode(ctx, r, code any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ValidateUserCode", reflect.TypeOf((*MockRFC8628CodeStrategy)(nil).ValidateUserCode), ctx, r, code)
+	_ = "STUB: not implemented"
+	return nil
 }

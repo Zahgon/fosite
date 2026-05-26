@@ -19,76 +19,66 @@ type DeviceResponse struct {
 }
 
 // NewDeviceResponse returns a new DeviceResponse
-func NewDeviceResponse() *DeviceResponse {
-	return &DeviceResponse{}
-}
+func NewDeviceResponse() *DeviceResponse { _ = "STUB: not implemented"; return nil }
 
 // GetDeviceCode returns the response's device_code
-func (d *DeviceResponse) GetDeviceCode() string {
-	return d.DeviceCode
-}
+func (d *DeviceResponse) GetDeviceCode() string { _ = "STUB: not implemented"; return "" }
 
 // SetDeviceCode sets the response's device_code
-func (d *DeviceResponse) SetDeviceCode(code string) {
-	d.DeviceCode = code
-}
+func (d *DeviceResponse) SetDeviceCode(code string) { _ = "STUB: not implemented"; return }
 
 // GetUserCode returns the response's user_code
 func (d *DeviceResponse) GetUserCode() string {
-	return d.UserCode
+	_ = "STUB: not implemented"
+
+	// SetUserCode sets the response's user_code
+	return ""
 }
 
-// SetUserCode sets the response's user_code
 func (d *DeviceResponse) SetUserCode(code string) {
-	d.UserCode = code
+	_ = "STUB: not implemented"
+
+	// GetVerificationURI returns the response's verification uri
+	return
 }
 
-// GetVerificationURI returns the response's verification uri
-func (d *DeviceResponse) GetVerificationURI() string {
-	return d.VerificationURI
-}
+func (d *DeviceResponse) GetVerificationURI() string { _ = "STUB: not implemented"; return "" }
 
 // SetVerificationURI sets the response's verification uri
-func (d *DeviceResponse) SetVerificationURI(uri string) {
-	d.VerificationURI = uri
-}
+func (d *DeviceResponse) SetVerificationURI(uri string) { _ = "STUB: not implemented"; return }
 
 // GetVerificationURIComplete returns the response's complete verification uri if set
-func (d *DeviceResponse) GetVerificationURIComplete() string {
-	return d.VerificationURIComplete
-}
+func (d *DeviceResponse) GetVerificationURIComplete() string { _ = "STUB: not implemented"; return "" }
 
 // SetVerificationURIComplete sets the response's complete verification uri
-func (d *DeviceResponse) SetVerificationURIComplete(uri string) {
-	d.VerificationURIComplete = uri
-}
+func (d *DeviceResponse) SetVerificationURIComplete(uri string) { _ = "STUB: not implemented"; return }
 
 // GetExpiresIn returns the response's device code and user code lifetime in seconds if set
 func (d *DeviceResponse) GetExpiresIn() int64 {
-	return d.ExpiresIn
+	_ = "STUB: not implemented"
+
+	// SetExpiresIn sets the response's device code and user code lifetime in seconds
+	return 0
 }
 
-// SetExpiresIn sets the response's device code and user code lifetime in seconds
-func (d *DeviceResponse) SetExpiresIn(seconds int64) {
-	d.ExpiresIn = seconds
-}
+func (d *DeviceResponse) SetExpiresIn(seconds int64) { _ = "STUB: not implemented"; return }
 
 // GetInterval returns the response's polling interval if set
 func (d *DeviceResponse) GetInterval() int {
-	return d.Interval
+	_ = "STUB: not implemented"
+
+	// SetInterval sets the response's polling interval
+	return 0
 }
 
-// SetInterval sets the response's polling interval
-func (d *DeviceResponse) SetInterval(seconds int) {
-	d.Interval = seconds
-}
+func (d *DeviceResponse) SetInterval(seconds int) { _ = "STUB: not implemented"; return }
 
 // GetHeader returns the response's headers
 func (d *DeviceResponse) GetHeader() http.Header {
-	return d.Header
+	_ = "STUB: not implemented"
+
+	// AddHeader adds a header to the response
+	return *new(http.Header)
 }
 
-// AddHeader adds a header to the response
-func (d *DeviceResponse) AddHeader(key, value string) {
-	d.Header.Add(key, value)
-}
+func (d *DeviceResponse) AddHeader(key, value string) { _ = "STUB: not implemented"; return }

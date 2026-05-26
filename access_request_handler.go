@@ -6,14 +6,6 @@ package fosite
 import (
 	"context"
 	"net/http"
-	"strings"
-
-	"github.com/ory/fosite/i18n"
-	"github.com/ory/x/errorsx"
-	"github.com/ory/x/otelx"
-	"go.opentelemetry.io/otel/trace"
-
-	"github.com/pkg/errors"
 )
 
 // Implements
@@ -42,70 +34,20 @@ import (
 //     client MUST authenticate with the authorization server as described
 //     in Section 3.2.1.
 func (f *Fosite) NewAccessRequest(ctx context.Context, r *http.Request, session Session) (_ AccessRequester, err error) {
-	ctx, span := trace.SpanFromContext(ctx).TracerProvider().Tracer("github.com/ory/fosite").Start(ctx, "Fosite.NewAccessRequest")
-	defer otelx.End(span, &err)
-
-	accessRequest := NewAccessRequest(session)
-	accessRequest.Request.Lang = i18n.GetLangFromRequest(f.Config.GetMessageCatalog(ctx), r)
-
-	ctx = context.WithValue(ctx, RequestContextKey, r)
-	ctx = context.WithValue(ctx, AccessRequestContextKey, accessRequest)
-
-	if r.Method != "POST" {
-		return accessRequest, errorsx.WithStack(ErrInvalidRequest.WithHintf("HTTP method is '%s', expected 'POST'.", r.Method))
-	} else if err := r.ParseMultipartForm(1 << 20); err != nil && err != http.ErrNotMultipart {
-		return accessRequest, errorsx.WithStack(ErrInvalidRequest.WithHint("Unable to parse HTTP body, make sure to send a properly formatted form request body.").WithWrap(err).WithDebug(err.Error()))
-	} else if len(r.PostForm) == 0 {
-		return accessRequest, errorsx.WithStack(ErrInvalidRequest.WithHint("The POST body can not be empty."))
-	}
-
-	accessRequest.Form = r.PostForm
-	if session == nil {
-		return accessRequest, errors.New("Session must not be nil")
-	}
-
-	accessRequest.SetRequestedScopes(RemoveEmpty(strings.Split(r.PostForm.Get("scope"), " ")))
-	accessRequest.SetRequestedAudience(GetAudiences(r.PostForm))
-	accessRequest.GrantTypes = RemoveEmpty(strings.Split(r.PostForm.Get("grant_type"), " "))
-	if len(accessRequest.GrantTypes) < 1 {
-		return accessRequest, errorsx.WithStack(ErrInvalidRequest.WithHint("Request parameter 'grant_type' is missing"))
-	}
-
-	client, clientErr := f.AuthenticateClient(ctx, r, r.PostForm)
-	if clientErr == nil {
-		accessRequest.Client = client
-	}
-
-	var found = false
-	for _, loader := range f.Config.GetTokenEndpointHandlers(ctx) {
-		// Is the loader responsible for handling the request?
-		if !loader.CanHandleTokenEndpointRequest(ctx, accessRequest) {
-			continue
-		}
-
-		// The handler **is** responsible!
-
-		// Is the client supplied in the request? If not can this handler skip client auth?
-		if !loader.CanSkipClientAuth(ctx, accessRequest) && clientErr != nil {
-			// No client and handler can not skip client auth -> error.
-			return accessRequest, clientErr
-		}
-
-		// All good.
-		if err := loader.HandleTokenEndpointRequest(ctx, accessRequest); err == nil {
-			found = true
-		} else if errors.Is(err, ErrUnknownRequest) {
-			// This is a duplicate because it should already have been handled by
-			// `loader.CanHandleTokenEndpointRequest(accessRequest)` but let's keep it for sanity.
-			//
-			continue
-		} else if err != nil {
-			return accessRequest, err
-		}
-	}
-
-	if !found {
-		return nil, errorsx.WithStack(ErrInvalidRequest)
-	}
-	return accessRequest, nil
+	_ = "STUB: not implemented"
+	return *new(AccessRequester), nil
 }
+
+// Is the loader responsible for handling the request?
+
+// The handler **is** responsible!
+
+// Is the client supplied in the request? If not can this handler skip client auth?
+
+// No client and handler can not skip client auth -> error.
+
+// All good.
+
+// This is a duplicate because it should already have been handled by
+// `loader.CanHandleTokenEndpointRequest(accessRequest)` but let's keep it for sanity.
+//

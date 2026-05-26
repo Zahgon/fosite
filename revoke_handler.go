@@ -5,15 +5,7 @@ package fosite
 
 import (
 	"context"
-	"encoding/json"
-	"fmt"
 	"net/http"
-
-	"github.com/ory/x/errorsx"
-	"github.com/ory/x/otelx"
-	"go.opentelemetry.io/otel/trace"
-
-	"github.com/pkg/errors"
 )
 
 // NewRevocationRequest handles incoming token revocation requests and
@@ -34,44 +26,11 @@ import (
 // An invalid token type hint value is ignored by the authorization
 // server and does not influence the revocation response.
 func (f *Fosite) NewRevocationRequest(ctx context.Context, r *http.Request) (err error) {
-	ctx, span := trace.SpanFromContext(ctx).TracerProvider().Tracer("github.com/ory/fosite").Start(ctx, "Fosite.NewRevocationRequest")
-	defer otelx.End(span, &err)
-
-	ctx = context.WithValue(ctx, RequestContextKey, r)
-
-	if r.Method != "POST" {
-		return errorsx.WithStack(ErrInvalidRequest.WithHintf("HTTP method is '%s' but expected 'POST'.", r.Method))
-	} else if err := r.ParseMultipartForm(1 << 20); err != nil && err != http.ErrNotMultipart {
-		return errorsx.WithStack(ErrInvalidRequest.WithHint("Unable to parse HTTP body, make sure to send a properly formatted form request body.").WithWrap(err).WithDebug(err.Error()))
-	} else if len(r.PostForm) == 0 {
-		return errorsx.WithStack(ErrInvalidRequest.WithHint("The POST body can not be empty."))
-	}
-
-	client, err := f.AuthenticateClient(ctx, r, r.PostForm)
-	if err != nil {
-		return err
-	}
-
-	token := r.PostForm.Get("token")
-	tokenTypeHint := TokenType(r.PostForm.Get("token_type_hint"))
-
-	var found = false
-	for _, loader := range f.Config.GetRevocationHandlers(ctx) {
-		if err := loader.RevokeToken(ctx, token, tokenTypeHint, client); err == nil {
-			found = true
-		} else if errors.Is(err, ErrUnknownRequest) {
-			// do nothing
-		} else if err != nil {
-			return err
-		}
-	}
-
-	if !found {
-		return errorsx.WithStack(ErrInvalidRequest)
-	}
-
+	_ = "STUB: not implemented"
 	return nil
 }
+
+// do nothing
 
 // WriteRevocationResponse writes a token revocation response as specified in:
 // https://tools.ietf.org/html/rfc7009#section-2.2
@@ -85,38 +44,8 @@ func (f *Fosite) NewRevocationRequest(ctx context.Context, r *http.Request) (err
 // purpose of the revocation request, invalidating the particular token,
 // is already achieved.
 func (f *Fosite) WriteRevocationResponse(ctx context.Context, rw http.ResponseWriter, err error) {
-	rw.Header().Set("Cache-Control", "no-store")
-	rw.Header().Set("Pragma", "no-cache")
-
-	if err == nil {
-		rw.WriteHeader(http.StatusOK)
-		return
-	}
-
-	if errors.Is(err, ErrInvalidRequest) {
-		rw.Header().Set("Content-Type", "application/json;charset=UTF-8")
-
-		js, err := json.Marshal(ErrInvalidRequest)
-		if err != nil {
-			http.Error(rw, fmt.Sprintf(`{"error": "%s"}`, err.Error()), http.StatusInternalServerError)
-			return
-		}
-
-		rw.WriteHeader(ErrInvalidRequest.CodeField)
-		_, _ = rw.Write(js)
-	} else if errors.Is(err, ErrInvalidClient) {
-		rw.Header().Set("Content-Type", "application/json;charset=UTF-8")
-
-		js, err := json.Marshal(ErrInvalidClient)
-		if err != nil {
-			http.Error(rw, fmt.Sprintf(`{"error": "%s"}`, err.Error()), http.StatusInternalServerError)
-			return
-		}
-
-		rw.WriteHeader(ErrInvalidClient.CodeField)
-		_, _ = rw.Write(js)
-	} else {
-		// 200 OK
-		rw.WriteHeader(http.StatusOK)
-	}
+	_ = "STUB: not implemented"
+	return
 }
+
+// 200 OK

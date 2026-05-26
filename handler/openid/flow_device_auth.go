@@ -24,6 +24,7 @@ type OpenIDConnectDeviceHandler struct {
 }
 
 func (c *OpenIDConnectDeviceHandler) HandleDeviceEndpointRequest(ctx context.Context, dar fosite.DeviceRequester, resp fosite.DeviceResponder) error {
+	_ = "STUB: not implemented"
 	// We don't want to create the openid session on this call, because we don't know if the user
 	// will actually complete the flow and give consent. The implementer MUST call the CreateOpenIDConnectSession
 	// methods when the user logs in to instantiate the session.

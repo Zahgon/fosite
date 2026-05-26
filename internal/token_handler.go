@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 
 	fosite "github.com/ory/fosite"
 	gomock "go.uber.org/mock/gomock"
@@ -34,68 +33,61 @@ type MockTokenEndpointHandlerMockRecorder struct {
 
 // NewMockTokenEndpointHandler creates a new mock instance.
 func NewMockTokenEndpointHandler(ctrl *gomock.Controller) *MockTokenEndpointHandler {
-	mock := &MockTokenEndpointHandler{ctrl: ctrl}
-	mock.recorder = &MockTokenEndpointHandlerMockRecorder{mock}
-	return mock
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockTokenEndpointHandler) EXPECT() *MockTokenEndpointHandlerMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// CanHandleTokenEndpointRequest mocks base method.
+	return nil
 }
 
-// CanHandleTokenEndpointRequest mocks base method.
 func (m *MockTokenEndpointHandler) CanHandleTokenEndpointRequest(ctx context.Context, requester fosite.AccessRequester) bool {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CanHandleTokenEndpointRequest", ctx, requester)
-	ret0, _ := ret[0].(bool)
-	return ret0
+	_ = "STUB: not implemented"
+	return false
 }
 
 // CanHandleTokenEndpointRequest indicates an expected call of CanHandleTokenEndpointRequest.
 func (mr *MockTokenEndpointHandlerMockRecorder) CanHandleTokenEndpointRequest(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CanHandleTokenEndpointRequest", reflect.TypeOf((*MockTokenEndpointHandler)(nil).CanHandleTokenEndpointRequest), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // CanSkipClientAuth mocks base method.
 func (m *MockTokenEndpointHandler) CanSkipClientAuth(ctx context.Context, requester fosite.AccessRequester) bool {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "CanSkipClientAuth", ctx, requester)
-	ret0, _ := ret[0].(bool)
-	return ret0
+	_ = "STUB: not implemented"
+	return false
 }
 
 // CanSkipClientAuth indicates an expected call of CanSkipClientAuth.
 func (mr *MockTokenEndpointHandlerMockRecorder) CanSkipClientAuth(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CanSkipClientAuth", reflect.TypeOf((*MockTokenEndpointHandler)(nil).CanSkipClientAuth), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // HandleTokenEndpointRequest mocks base method.
 func (m *MockTokenEndpointHandler) HandleTokenEndpointRequest(ctx context.Context, requester fosite.AccessRequester) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "HandleTokenEndpointRequest", ctx, requester)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // HandleTokenEndpointRequest indicates an expected call of HandleTokenEndpointRequest.
 func (mr *MockTokenEndpointHandlerMockRecorder) HandleTokenEndpointRequest(ctx, requester any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HandleTokenEndpointRequest", reflect.TypeOf((*MockTokenEndpointHandler)(nil).HandleTokenEndpointRequest), ctx, requester)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // PopulateTokenEndpointResponse mocks base method.
 func (m *MockTokenEndpointHandler) PopulateTokenEndpointResponse(ctx context.Context, requester fosite.AccessRequester, responder fosite.AccessResponder) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "PopulateTokenEndpointResponse", ctx, requester, responder)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // PopulateTokenEndpointResponse indicates an expected call of PopulateTokenEndpointResponse.
 func (mr *MockTokenEndpointHandlerMockRecorder) PopulateTokenEndpointResponse(ctx, requester, responder any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PopulateTokenEndpointResponse", reflect.TypeOf((*MockTokenEndpointHandler)(nil).PopulateTokenEndpointResponse), ctx, requester, responder)
+	_ = "STUB: not implemented"
+	return nil
 }

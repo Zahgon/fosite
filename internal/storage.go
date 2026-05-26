@@ -14,7 +14,6 @@ package internal
 
 import (
 	context "context"
-	reflect "reflect"
 	time "time"
 
 	fosite "github.com/ory/fosite"
@@ -34,56 +33,47 @@ type MockStorageMockRecorder struct {
 }
 
 // NewMockStorage creates a new mock instance.
-func NewMockStorage(ctrl *gomock.Controller) *MockStorage {
-	mock := &MockStorage{ctrl: ctrl}
-	mock.recorder = &MockStorageMockRecorder{mock}
-	return mock
-}
+func NewMockStorage(ctrl *gomock.Controller) *MockStorage { _ = "STUB: not implemented"; return nil }
 
 // EXPECT returns an object that allows the caller to indicate expected use.
 func (m *MockStorage) EXPECT() *MockStorageMockRecorder {
-	return m.recorder
+	_ = "STUB: not implemented"
+
+	// ClientAssertionJWTValid mocks base method.
+	return nil
 }
 
-// ClientAssertionJWTValid mocks base method.
 func (m *MockStorage) ClientAssertionJWTValid(ctx context.Context, jti string) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "ClientAssertionJWTValid", ctx, jti)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // ClientAssertionJWTValid indicates an expected call of ClientAssertionJWTValid.
 func (mr *MockStorageMockRecorder) ClientAssertionJWTValid(ctx, jti any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ClientAssertionJWTValid", reflect.TypeOf((*MockStorage)(nil).ClientAssertionJWTValid), ctx, jti)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetClient mocks base method.
 func (m *MockStorage) GetClient(ctx context.Context, id string) (fosite.Client, error) {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "GetClient", ctx, id)
-	ret0, _ := ret[0].(fosite.Client)
-	ret1, _ := ret[1].(error)
-	return ret0, ret1
+	_ = "STUB: not implemented"
+	return *new(fosite.Client), nil
 }
 
 // GetClient indicates an expected call of GetClient.
 func (mr *MockStorageMockRecorder) GetClient(ctx, id any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetClient", reflect.TypeOf((*MockStorage)(nil).GetClient), ctx, id)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetClientAssertionJWT mocks base method.
 func (m *MockStorage) SetClientAssertionJWT(ctx context.Context, jti string, exp time.Time) error {
-	m.ctrl.T.Helper()
-	ret := m.ctrl.Call(m, "SetClientAssertionJWT", ctx, jti, exp)
-	ret0, _ := ret[0].(error)
-	return ret0
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SetClientAssertionJWT indicates an expected call of SetClientAssertionJWT.
 func (mr *MockStorageMockRecorder) SetClientAssertionJWT(ctx, jti, exp any) *gomock.Call {
-	mr.mock.ctrl.T.Helper()
-	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetClientAssertionJWT", reflect.TypeOf((*MockStorage)(nil).SetClientAssertionJWT), ctx, jti, exp)
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -26,33 +26,21 @@ type Transactional interface {
 // MaybeBeginTx is a helper function that can be used to initiate a transaction if the supplied storage
 // implements the `Transactional` interface.
 func MaybeBeginTx(ctx context.Context, storage interface{}) (context.Context, error) {
+	_ = "STUB: not implemented"
 	// the type assertion checks whether the dynamic type of `storage` implements `Transactional`
-	txnStorage, transactional := storage.(Transactional)
-	if transactional {
-		return txnStorage.BeginTX(ctx)
-	} else {
-		return ctx, nil
-	}
+	return *new(context.Context), nil
 }
 
 // MaybeCommitTx is a helper function that can be used to commit a transaction if the supplied storage
 // implements the `Transactional` interface.
 func MaybeCommitTx(ctx context.Context, storage interface{}) error {
-	txnStorage, transactional := storage.(Transactional)
-	if transactional {
-		return txnStorage.Commit(ctx)
-	} else {
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaybeRollbackTx is a helper function that can be used to rollback a transaction if the supplied storage
 // implements the `Transactional` interface.
 func MaybeRollbackTx(ctx context.Context, storage interface{}) error {
-	txnStorage, transactional := storage.(Transactional)
-	if transactional {
-		return txnStorage.Rollback(ctx)
-	} else {
-		return nil
-	}
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -5,16 +5,9 @@ package fosite
 
 import (
 	"context"
-	"fmt"
 	"html/template"
 	"io"
-	"net"
 	"net/url"
-	"strings"
-
-	"github.com/ory/x/errorsx"
-
-	"github.com/asaskevich/govalidator"
 )
 
 var DefaultFormPostTemplate = template.Must(template.New("form_post").Parse(`<html>
@@ -64,22 +57,16 @@ var DefaultFormPostTemplate = template.Must(template.New("form_post").Parse(`<ht
 //     with the redirect URI passed to the token's endpoint, such an
 //     attack is detected (see Section 5.2.4.5).
 func MatchRedirectURIWithClientRedirectURIs(rawurl string, client Client) (*url.URL, error) {
-	if rawurl == "" && len(client.GetRedirectURIs()) == 1 {
-		if redirectURIFromClient, err := url.Parse(client.GetRedirectURIs()[0]); err == nil && IsValidRedirectURI(redirectURIFromClient) {
-			// If no redirect_uri was given and the client has exactly one valid redirect_uri registered, use that instead
-			return redirectURIFromClient, nil
-		}
-	} else if redirectTo, ok := isMatchingRedirectURI(rawurl, client.GetRedirectURIs()); rawurl != "" && ok {
-		// If a redirect_uri was given and the clients knows it (simple string comparison!)
-		// return it.
-		if parsed, err := url.Parse(redirectTo); err == nil && IsValidRedirectURI(parsed) {
-			// If no redirect_uri was given and the client has exactly one valid redirect_uri registered, use that instead
-			return parsed, nil
-		}
-	}
-
-	return nil, errorsx.WithStack(ErrInvalidRequest.WithHint("The 'redirect_uri' parameter does not match any of the OAuth 2.0 Client's pre-registered redirect urls."))
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
+// If no redirect_uri was given and the client has exactly one valid redirect_uri registered, use that instead
+
+// If a redirect_uri was given and the clients knows it (simple string comparison!)
+// return it.
+
+// If no redirect_uri was given and the client has exactly one valid redirect_uri registered, use that instead
 
 // Match a requested  redirect URI against a pool of registered client URIs
 //
@@ -97,54 +84,32 @@ func MatchRedirectURIWithClientRedirectURIs(rawurl string, client Client) (*url.
 // Loopback redirect URIs use the "http" scheme and are constructed with
 // the loopback IP literal and whatever port the client is listening on.
 func isMatchingRedirectURI(uri string, haystack []string) (string, bool) {
-	requested, err := url.Parse(uri)
-	if err != nil {
-		return "", false
-	}
-
-	for _, b := range haystack {
-		if b == uri {
-			return b, true
-		} else if isMatchingAsLoopback(requested, b) {
-			// We have to return the requested URL here because otherwise the port might get lost (see isMatchingAsLoopback)
-			// description.
-			return uri, true
-		}
-	}
+	_ = "STUB: not implemented"
 	return "", false
 }
 
+// We have to return the requested URL here because otherwise the port might get lost (see isMatchingAsLoopback)
+// description.
+
 func isMatchingAsLoopback(requested *url.URL, registeredURI string) bool {
-	registered, err := url.Parse(registeredURI)
-	if err != nil {
-		return false
-	}
-
-	// Native apps that are able to open a port on the loopback network
-	// interface without needing special permissions (typically, those on
-	// desktop operating systems) can use the loopback interface to receive
-	// the OAuth redirect.
-	//
-	// Loopback redirect URIs use the "http" scheme and are constructed with
-	// the loopback IP literal and whatever port the client is listening on.
-	//
-	// Source: https://tools.ietf.org/html/rfc8252#section-7.3
-	if requested.Scheme == "http" &&
-		isLoopbackAddress(requested.Hostname()) &&
-		registered.Hostname() == requested.Hostname() &&
-		// The port is skipped here - see codedoc above!
-		registered.Path == requested.Path &&
-		registered.RawQuery == requested.RawQuery {
-		return true
-	}
-
+	_ = "STUB: not implemented"
 	return false
 }
 
+// Native apps that are able to open a port on the loopback network
+// interface without needing special permissions (typically, those on
+// desktop operating systems) can use the loopback interface to receive
+// the OAuth redirect.
+//
+// Loopback redirect URIs use the "http" scheme and are constructed with
+// the loopback IP literal and whatever port the client is listening on.
+//
+// Source: https://tools.ietf.org/html/rfc8252#section-7.3
+
+// The port is skipped here - see codedoc above!
+
 // Check if address is either an IPv4 loopback or an IPv6 loopback.
-func isLoopbackAddress(hostname string) bool {
-	return net.ParseIP(hostname).IsLoopback()
-}
+func isLoopbackAddress(hostname string) bool { _ = "STUB: not implemented"; return false }
 
 // IsValidRedirectURI validates a redirect_uri as specified in:
 //
@@ -155,63 +120,37 @@ func isLoopbackAddress(hostname string) bool {
 //     absolute-URI  = scheme ":" hier-part [ "?" query ]
 //   - https://tools.ietf.org/html/rfc6819#section-5.1.1
 func IsValidRedirectURI(redirectURI *url.URL) bool {
+	_ = "STUB: not implemented"
 	// We need to explicitly check for a scheme
-	if !govalidator.IsRequestURL(redirectURI.String()) {
-		return false
-	}
-
-	if redirectURI.Fragment != "" {
-		// "The endpoint URI MUST NOT include a fragment component."
-		return false
-	}
-
-	return true
+	return false
 }
 
+// "The endpoint URI MUST NOT include a fragment component."
+
 func IsRedirectURISecure(ctx context.Context, redirectURI *url.URL) bool {
-	return !(redirectURI.Scheme == "http" && !IsLocalhost(redirectURI))
+	_ = "STUB: not implemented"
+	return false
 }
 
 // IsRedirectURISecureStrict is stricter than IsRedirectURISecure and it does not allow custom-scheme
 // URLs because they can be hijacked for native apps. Use claimed HTTPS redirects instead.
 // See discussion in https://github.com/ory/fosite/pull/489.
 func IsRedirectURISecureStrict(ctx context.Context, redirectURI *url.URL) bool {
-	return redirectURI.Scheme == "https" || (redirectURI.Scheme == "http" && IsLocalhost(redirectURI))
+	_ = "STUB: not implemented"
+	return false
 }
 
-func IsLocalhost(redirectURI *url.URL) bool {
-	hn := redirectURI.Hostname()
-	return strings.HasSuffix(hn, ".localhost") || isLoopbackAddress(hn) || hn == "localhost"
-}
+func IsLocalhost(redirectURI *url.URL) bool { _ = "STUB: not implemented"; return false }
 
 func WriteAuthorizeFormPostResponse(redirectURL string, parameters url.Values, template *template.Template, rw io.Writer) {
-	_ = template.Execute(rw, struct {
-		RedirURL   string
-		Parameters url.Values
-	}{
-		RedirURL:   redirectURL,
-		Parameters: parameters,
-	})
+	_ = "STUB: not implemented"
+	return
 }
 
 // Deprecated: Do not use.
-func URLSetFragment(source *url.URL, fragment url.Values) {
-	var f string
-	for k, v := range fragment {
-		for _, vv := range v {
-			if len(f) != 0 {
-				f += fmt.Sprintf("&%s=%s", k, vv)
-			} else {
-				f += fmt.Sprintf("%s=%s", k, vv)
-			}
-		}
-	}
-	source.Fragment = f
-}
+func URLSetFragment(source *url.URL, fragment url.Values) { _ = "STUB: not implemented"; return }
 
 func GetPostFormHTMLTemplate(ctx context.Context, f *Fosite) *template.Template {
-	if t := f.Config.GetFormPostHTMLTemplate(ctx); t != nil {
-		return t
-	}
-	return DefaultFormPostTemplate
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -4,12 +4,9 @@
 package fosite
 
 import (
-	"encoding/json"
 	stderr "errors"
-	"fmt"
 	"net/http"
 	"net/url"
-	"strings"
 
 	"golang.org/x/text/language"
 
@@ -299,189 +296,93 @@ var (
 	// _ errorsx.DetailsCarrier = new(RFC6749Error)
 )
 
-func ErrorToRFC6749Error(err error) *RFC6749Error {
-	var e *RFC6749Error
-	if errors.As(err, &e) {
-		return e
-	}
-	return &RFC6749Error{
-		ErrorField:       errUnknownErrorName,
-		DescriptionField: "The error is unrecognizable",
-		DebugField:       err.Error(),
-		CodeField:        http.StatusInternalServerError,
-		cause:            err,
-	}
-}
+func ErrorToRFC6749Error(err error) *RFC6749Error { _ = "STUB: not implemented"; return nil }
 
 // StackTrace returns the error's stack trace.
 func (e *RFC6749Error) StackTrace() (trace errors.StackTrace) {
-	if e.cause == e || e.cause == nil {
-		return
-	}
-
-	if st := stackTracer(nil); stderr.As(e.cause, &st) {
-		trace = st.StackTrace()
-	}
-
-	return
+	_ = "STUB: not implemented"
+	return *new(errors.StackTrace)
 }
 
-func (e RFC6749Error) Unwrap() error {
-	return e.cause
-}
+func (e RFC6749Error) Unwrap() error { _ = "STUB: not implemented"; return nil }
 
-func (e *RFC6749Error) Wrap(err error) {
-	e.cause = err
-}
+func (e *RFC6749Error) Wrap(err error) { _ = "STUB: not implemented"; return }
 
-func (e RFC6749Error) WithWrap(cause error) *RFC6749Error {
-	e.cause = cause
-	return &e
-}
+func (e RFC6749Error) WithWrap(cause error) *RFC6749Error { _ = "STUB: not implemented"; return nil }
 
 func (e RFC6749Error) WithLegacyFormat(useLegacyFormat bool) *RFC6749Error {
-	e.useLegacyFormat = useLegacyFormat
-	return &e
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (e *RFC6749Error) WithTrace(err error) *RFC6749Error {
-	if st := stackTracer(nil); !stderr.As(e.cause, &st) {
-		e.Wrap(errorsx.WithStack(err))
-	} else {
-		e.Wrap(err)
-	}
-	return e
-}
+func (e *RFC6749Error) WithTrace(err error) *RFC6749Error { _ = "STUB: not implemented"; return nil }
 
-func (e RFC6749Error) Is(err error) bool {
-	switch te := err.(type) {
-	case RFC6749Error:
-		return e.ErrorField == te.ErrorField &&
-			e.CodeField == te.CodeField
-	case *RFC6749Error:
-		return e.ErrorField == te.ErrorField &&
-			e.CodeField == te.CodeField
-	}
-	return false
-}
+func (e RFC6749Error) Is(err error) bool { _ = "STUB: not implemented"; return false }
 
-func (e *RFC6749Error) Status() string {
-	return http.StatusText(e.CodeField)
-}
+func (e *RFC6749Error) Status() string { _ = "STUB: not implemented"; return "" }
 
-func (e RFC6749Error) Error() string {
-	return e.ErrorField
-}
+func (e RFC6749Error) Error() string { _ = "STUB: not implemented"; return "" }
 
-func (e *RFC6749Error) RequestID() string {
-	return ""
-}
+func (e *RFC6749Error) RequestID() string { _ = "STUB: not implemented"; return "" }
 
-func (e *RFC6749Error) Reason() string {
-	return e.HintField
-}
+func (e *RFC6749Error) Reason() string { _ = "STUB: not implemented"; return "" }
 
-func (e *RFC6749Error) StatusCode() int {
-	return e.CodeField
-}
+func (e *RFC6749Error) StatusCode() int { _ = "STUB: not implemented"; return 0 }
 
-func (e *RFC6749Error) Cause() error {
-	return e.cause
-}
+func (e *RFC6749Error) Cause() error { _ = "STUB: not implemented"; return nil }
 
 func (e *RFC6749Error) WithHintf(hint string, args ...interface{}) *RFC6749Error {
-	err := *e
-	if err.hintIDField == "" {
-		err.hintIDField = hint
-	}
-
-	err.hintArgs = args
-	err.HintField = fmt.Sprintf(hint, args...)
-	return &err
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (e *RFC6749Error) WithHint(hint string) *RFC6749Error {
-	err := *e
-	if err.hintIDField == "" {
-		err.hintIDField = hint
-	}
-
-	err.HintField = hint
-	return &err
-}
+func (e *RFC6749Error) WithHint(hint string) *RFC6749Error { _ = "STUB: not implemented"; return nil }
 
 // WithHintIDOrDefaultf accepts the ID of the hint message
 func (e *RFC6749Error) WithHintIDOrDefaultf(ID string, def string, args ...interface{}) *RFC6749Error {
-	err := *e
-	err.hintIDField = ID
-	err.hintArgs = args
-	err.HintField = fmt.Sprintf(def, args...)
-	return &err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // WithHintTranslationID accepts the ID of the hint message and should be paired with
 // WithHint and WithHintf to add a default message and vaargs.
 func (e *RFC6749Error) WithHintTranslationID(ID string) *RFC6749Error {
-	err := *e
-	err.hintIDField = ID
-	return &err
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (e *RFC6749Error) Debug() string {
-	return e.DebugField
-}
+func (e *RFC6749Error) Debug() string { _ = "STUB: not implemented"; return "" }
 
-func (e *RFC6749Error) WithDebug(debug string) *RFC6749Error {
-	err := *e
-	err.DebugField = debug
-	return &err
-}
+func (e *RFC6749Error) WithDebug(debug string) *RFC6749Error { _ = "STUB: not implemented"; return nil }
 
 func (e *RFC6749Error) WithDebugf(debug string, args ...interface{}) *RFC6749Error {
-	return e.WithDebug(fmt.Sprintf(debug, args...))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (e *RFC6749Error) WithDescription(description string) *RFC6749Error {
-	err := *e
-	err.DescriptionField = description
-	return &err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (e *RFC6749Error) WithLocalizer(catalog i18n.MessageCatalog, lang language.Tag) *RFC6749Error {
-	err := *e
-	err.catalog = catalog
-	err.lang = lang
-	return &err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Sanitize strips the debug field
 //
 // Deprecated: Use WithExposeDebug instead.
-func (e *RFC6749Error) Sanitize() *RFC6749Error {
-	err := *e
-	err.DebugField = ""
-	return &err
-}
+func (e *RFC6749Error) Sanitize() *RFC6749Error { _ = "STUB: not implemented"; return nil }
 
 // WithExposeDebug if set to true exposes debug messages
 func (e *RFC6749Error) WithExposeDebug(exposeDebug bool) *RFC6749Error {
-	err := *e
-	err.exposeDebug = exposeDebug
-	return &err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // GetDescription returns a more description description, combined with hint and debug (when available).
-func (e *RFC6749Error) GetDescription() string {
-	description := i18n.GetMessageOrDefault(e.catalog, e.ErrorField, e.lang, e.DescriptionField)
-	e.computeHintField()
-	if e.HintField != "" {
-		description += " " + e.HintField
-	}
-	if e.DebugField != "" && e.exposeDebug {
-		description += " " + e.DebugField
-	}
-	return strings.ReplaceAll(description, "\"", "'")
-}
+func (e *RFC6749Error) GetDescription() string { _ = "STUB: not implemented"; return "" }
 
 // RFC6749ErrorJson is a helper struct for JSON encoding/decoding of RFC6749Error.
 type RFC6749ErrorJson struct {
@@ -492,71 +393,10 @@ type RFC6749ErrorJson struct {
 	Debug       string `json:"error_debug,omitempty"`
 }
 
-func (e *RFC6749Error) UnmarshalJSON(b []byte) error {
-	var data RFC6749ErrorJson
+func (e *RFC6749Error) UnmarshalJSON(b []byte) error { _ = "STUB: not implemented"; return nil }
 
-	if err := json.Unmarshal(b, &data); err != nil {
-		return err
-	}
+func (e RFC6749Error) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	e.ErrorField = data.Name
-	e.CodeField = data.Code
-	e.DescriptionField = data.Description
+func (e *RFC6749Error) ToValues() url.Values { _ = "STUB: not implemented"; return *new(url.Values) }
 
-	if len(data.Hint+data.Debug) > 0 {
-		e.HintField = data.Hint
-		e.DebugField = data.Debug
-		e.useLegacyFormat = true
-	}
-
-	return nil
-}
-
-func (e RFC6749Error) MarshalJSON() ([]byte, error) {
-	if !e.useLegacyFormat {
-		return json.Marshal(&RFC6749ErrorJson{
-			Name:        e.ErrorField,
-			Description: e.GetDescription(),
-		})
-	}
-
-	var debug string
-	if e.exposeDebug {
-		debug = e.DebugField
-	}
-
-	return json.Marshal(&RFC6749ErrorJson{
-		Name:        e.ErrorField,
-		Description: e.DescriptionField,
-		Hint:        e.HintField,
-		Code:        e.CodeField,
-		Debug:       debug,
-	})
-}
-
-func (e *RFC6749Error) ToValues() url.Values {
-	values := url.Values{}
-	values.Set("error", e.ErrorField)
-	values.Set("error_description", e.GetDescription())
-
-	if e.useLegacyFormat {
-		values.Set("error_description", e.DescriptionField)
-		if e.HintField != "" {
-			values.Set("error_hint", e.HintField)
-		}
-
-		if e.DebugField != "" && e.exposeDebug {
-			values.Set("error_debug", e.DebugField)
-		}
-	}
-
-	return values
-}
-
-func (e *RFC6749Error) computeHintField() {
-	if e.hintIDField == "" {
-		return
-	}
-
-	e.HintField = i18n.GetMessageOrDefault(e.catalog, e.hintIDField, e.lang, e.HintField, e.hintArgs...)
-}
+func (e *RFC6749Error) computeHintField() { _ = "STUB: not implemented"; return }

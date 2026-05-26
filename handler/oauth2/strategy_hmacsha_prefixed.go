@@ -5,8 +5,6 @@ package oauth2
 
 import (
 	"context"
-	"fmt"
-	"strings"
 
 	enigma "github.com/ory/fosite/token/hmac"
 
@@ -23,49 +21,48 @@ func NewHMACSHAStrategy(
 	enigma *enigma.HMACStrategy,
 	config LifespanConfigProvider,
 ) *HMACSHAStrategy {
-	return &HMACSHAStrategy{
-		HMACSHAStrategyUnPrefixed: NewHMACSHAStrategyUnPrefixed(enigma, config),
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (h *HMACSHAStrategy) getPrefix(part string) string {
-	return fmt.Sprintf("ory_%s_", part)
-}
+func (h *HMACSHAStrategy) getPrefix(part string) string { _ = "STUB: not implemented"; return "" }
 
 func (h *HMACSHAStrategy) trimPrefix(token, part string) string {
-	return strings.TrimPrefix(token, h.getPrefix(part))
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (h *HMACSHAStrategy) setPrefix(token, part string) string {
-	if token == "" {
-		return ""
-	}
-	return h.getPrefix(part) + token
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (h *HMACSHAStrategy) GenerateAccessToken(ctx context.Context, r fosite.Requester) (token string, signature string, err error) {
-	token, sig, err := h.HMACSHAStrategyUnPrefixed.GenerateAccessToken(ctx, r)
-	return h.setPrefix(token, "at"), sig, err
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 func (h *HMACSHAStrategy) ValidateAccessToken(ctx context.Context, r fosite.Requester, token string) (err error) {
-	return h.HMACSHAStrategyUnPrefixed.ValidateAccessToken(ctx, r, h.trimPrefix(token, "at"))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (h *HMACSHAStrategy) GenerateRefreshToken(ctx context.Context, r fosite.Requester) (token string, signature string, err error) {
-	token, sig, err := h.HMACSHAStrategyUnPrefixed.GenerateRefreshToken(ctx, r)
-	return h.setPrefix(token, "rt"), sig, err
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 func (h *HMACSHAStrategy) ValidateRefreshToken(ctx context.Context, r fosite.Requester, token string) (err error) {
-	return h.HMACSHAStrategyUnPrefixed.ValidateRefreshToken(ctx, r, h.trimPrefix(token, "rt"))
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (h *HMACSHAStrategy) GenerateAuthorizeCode(ctx context.Context, r fosite.Requester) (token string, signature string, err error) {
-	token, sig, err := h.HMACSHAStrategyUnPrefixed.GenerateAuthorizeCode(ctx, r)
-	return h.setPrefix(token, "ac"), sig, err
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 func (h *HMACSHAStrategy) ValidateAuthorizeCode(ctx context.Context, r fosite.Requester, token string) (err error) {
-	return h.HMACSHAStrategyUnPrefixed.ValidateAuthorizeCode(ctx, r, h.trimPrefix(token, "ac"))
+	_ = "STUB: not implemented"
+	return nil
 }

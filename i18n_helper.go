@@ -4,11 +4,9 @@
 package fosite
 
 import (
-	"github.com/pkg/errors"
 	"golang.org/x/text/language"
 
 	"github.com/ory/fosite/i18n"
-	"github.com/ory/x/errorsx"
 )
 
 // AddLocalizerToErr augments the error object with the localizer
@@ -18,7 +16,8 @@ import (
 // message.
 // See - WriteIntrospectionError, for example.
 func AddLocalizerToErr(catalog i18n.MessageCatalog, err error, requester Requester) error {
-	return AddLocalizerToErrWithLang(catalog, getLangFromRequester(requester), err)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // AddLocalizerToErrWithLang augments the error object with the localizer
@@ -28,21 +27,11 @@ func AddLocalizerToErr(catalog i18n.MessageCatalog, err error, requester Request
 // message.
 // See - WriteIntrospectionError, for example.
 func AddLocalizerToErrWithLang(catalog i18n.MessageCatalog, lang language.Tag, err error) error {
-	var e RFC6749Error
-	if errors.As(err, &e) {
-		return e.WithLocalizer(catalog, lang)
-	} else if errors.As(errorsx.Cause(err), &e) {
-		return e.WithLocalizer(catalog, lang)
-	}
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func getLangFromRequester(requester Requester) language.Tag {
-	lang := language.English
-	g11nContext, ok := requester.(G11NContext)
-	if ok {
-		lang = g11nContext.GetLang()
-	}
-
-	return lang
+	_ = "STUB: not implemented"
+	return *new(language.Tag)
 }

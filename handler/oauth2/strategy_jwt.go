@@ -5,14 +5,9 @@ package oauth2
 
 import (
 	"context"
-	"strings"
-	"time"
-
-	"github.com/pkg/errors"
 
 	"github.com/ory/fosite"
 	"github.com/ory/fosite/token/jwt"
-	"github.com/ory/x/errorsx"
 )
 
 // DefaultJWTStrategy is a JWT RS256 strategy.
@@ -25,109 +20,61 @@ type DefaultJWTStrategy struct {
 	}
 }
 
-func (h DefaultJWTStrategy) signature(token string) string {
-	split := strings.Split(token, ".")
-	if len(split) != 3 {
-		return ""
-	}
-
-	return split[2]
-}
+func (h DefaultJWTStrategy) signature(token string) string { _ = "STUB: not implemented"; return "" }
 
 func (h DefaultJWTStrategy) AccessTokenSignature(ctx context.Context, token string) string {
-	return h.signature(token)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (h *DefaultJWTStrategy) GenerateAccessToken(ctx context.Context, requester fosite.Requester) (token string, signature string, err error) {
-	return h.generate(ctx, fosite.AccessToken, requester)
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 func (h *DefaultJWTStrategy) ValidateAccessToken(ctx context.Context, _ fosite.Requester, token string) error {
-	_, err := validate(ctx, h.Signer, token)
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (h DefaultJWTStrategy) RefreshTokenSignature(ctx context.Context, token string) string {
-	return h.HMACSHAStrategy.RefreshTokenSignature(ctx, token)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (h DefaultJWTStrategy) AuthorizeCodeSignature(ctx context.Context, token string) string {
-	return h.HMACSHAStrategy.AuthorizeCodeSignature(ctx, token)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (h *DefaultJWTStrategy) GenerateRefreshToken(ctx context.Context, req fosite.Requester) (token string, signature string, err error) {
-	return h.HMACSHAStrategy.GenerateRefreshToken(ctx, req)
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 func (h *DefaultJWTStrategy) ValidateRefreshToken(ctx context.Context, req fosite.Requester, token string) error {
-	return h.HMACSHAStrategy.ValidateRefreshToken(ctx, req, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (h *DefaultJWTStrategy) GenerateAuthorizeCode(ctx context.Context, req fosite.Requester) (token string, signature string, err error) {
-	return h.HMACSHAStrategy.GenerateAuthorizeCode(ctx, req)
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
 
 func (h *DefaultJWTStrategy) ValidateAuthorizeCode(ctx context.Context, req fosite.Requester, token string) error {
-	return h.HMACSHAStrategy.ValidateAuthorizeCode(ctx, req, token)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func validate(ctx context.Context, jwtStrategy jwt.Signer, token string) (t *jwt.Token, err error) {
-	t, err = jwtStrategy.Decode(ctx, token)
-	if err == nil {
-		err = t.Claims.Valid()
-		return
-	}
-
-	var e *jwt.ValidationError
-	if err != nil && errors.As(err, &e) {
-		err = errorsx.WithStack(toRFCErr(e).WithWrap(err).WithDebug(err.Error()))
-	}
-
-	return
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func toRFCErr(v *jwt.ValidationError) *fosite.RFC6749Error {
-	switch {
-	case v == nil:
-		return nil
-	case v.Has(jwt.ValidationErrorMalformed):
-		return fosite.ErrInvalidTokenFormat
-	case v.Has(jwt.ValidationErrorUnverifiable | jwt.ValidationErrorSignatureInvalid):
-		return fosite.ErrTokenSignatureMismatch
-	case v.Has(jwt.ValidationErrorExpired):
-		return fosite.ErrTokenExpired
-	case v.Has(jwt.ValidationErrorAudience |
-		jwt.ValidationErrorIssuedAt |
-		jwt.ValidationErrorIssuer |
-		jwt.ValidationErrorNotValidYet |
-		jwt.ValidationErrorId |
-		jwt.ValidationErrorClaimsInvalid):
-		return fosite.ErrTokenClaim
-	default:
-		return fosite.ErrRequestUnauthorized
-	}
-}
+func toRFCErr(v *jwt.ValidationError) *fosite.RFC6749Error { _ = "STUB: not implemented"; return nil }
 
 func (h *DefaultJWTStrategy) generate(ctx context.Context, tokenType fosite.TokenType, requester fosite.Requester) (string, string, error) {
-	if jwtSession, ok := requester.GetSession().(JWTSessionContainer); !ok {
-		return "", "", errors.Errorf("Session must be of type JWTSessionContainer but got type: %T", requester.GetSession())
-	} else if claims := jwtSession.GetJWTClaims(); claims == nil {
-		return "", "", errors.New("GetTokenClaims() must not be nil")
-	} else {
-		claims.
-			With(
-				jwtSession.GetExpiresAt(tokenType),
-				requester.GetGrantedScopes(),
-				requester.GetGrantedAudience(),
-			).
-			WithDefaults(
-				time.Now().UTC(),
-				h.Config.GetAccessTokenIssuer(ctx),
-			).
-			WithScopeField(
-				h.Config.GetJWTScopeField(ctx),
-			)
-
-		return h.Signer.Generate(ctx, claims.ToMapClaims(), jwtSession.GetJWTHeader())
-	}
+	_ = "STUB: not implemented"
+	return "", "", nil
 }
